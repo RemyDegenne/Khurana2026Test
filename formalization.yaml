@@ -62,7 +62,11 @@ status:
     proved, with Propositions E.1 and E.3.
     Phase 2, reflection theorem (2026-12-12): Theorem D.1 of the paper and Kechris's Theorem 35.10
     are proved, in ForLMLExplore/MeasureTheory/Constructions/Polish/Reflection.lean.
-  sorry_count: 14
+    Phase 2, area A (2026-12-12): Lemmas 2.2 and 3.1 proved, with the path laws of universally
+    measurable selections (KF2026/PathLaw.lean: Lemmas 2.2 and B.4), the bounded universally
+    measurable stopping times (KF2026/StoppingTime.lean: Lemmas B.1 and B.5), and Lemma A.1 in
+    ForLMLExplore/MeasureTheory/Measure/UniversallyMeasurable.lean.
+  sorry_count: 12
   sorry_in_definitions: 0
 
 automation:
@@ -99,13 +103,13 @@ alignment:
     - source: "lem:path-law — Lemma 2.2"
       lean: "Khurana2026Test.lemma_2_2"
       module: "Khurana2026Test.KF2026.Lemma2_2"
-      status: "stated"
+      status: "proved"
       relation: "broadMatch"
-      note: "Every universally measurable family of one-step laws, not only K-selections; the path law is defined by its one-step conditional laws."
+      note: "Every universally measurable family of one-step laws, not only K-selections; the path law is defined by its one-step conditional laws. The paper's iterated-integral formula is Khurana2026Test.IsPathLaw.lintegral_history."
     - source: "lem:bounded-stopping-valid — Lemma 3.1"
       lean: "Khurana2026Test.lemma_3_1"
       module: "Khurana2026Test.KF2026.Lemma3_1"
-      status: "stated"
+      status: "proved"
       relation: "closeMatch"
       note: "LMLExplore's IsEProcess, valid at the bounded stopping times, which the paper's e-processes (all stopping times, limsup convention) are. The conclusion is the stopped bound; the paper's bounded-stopping validity also asks E_0 <= 1."
     - source: "lem:analytic-dp — Lemma 3.2"

@@ -10,6 +10,8 @@ public import Khurana2026Test.ForLMLExplore.MeasureTheory.Constructions.Polish.S
 public import LMLExplore.EValues.EProcess.Basic
 public import LMLExplore.Probability.Martingale.TestSupermartingale
 public import LMLExplore.Probability.Process.Filtration
+import Khurana2026Test.KF2026.StoppingTime
+import LMLExplore.Probability.Process.StoppedValue
 
 /-!
 # Lemma 3.1: Borel e-processes are bounded-stopping valid
@@ -39,6 +41,15 @@ variable {Y : Type*} [MeasurableSpace Y] {K : (t : ℕ) → (Fin t → Y) → Se
 theorem lemma_3_1 {E : (t : ℕ) → (Fin t → Y) → ℝ≥0∞}
     (hE : IsEProcess (fun t ω ↦ E t (history t ω)) Filtration.piLT (localNull K)) :
     robustStoppedValue K E ≤ 1 := by
-  sorry
+  refine robustStoppedValue_le_iff.2 fun κ hκ P hP τ hτ ↦ ?_
+  have := hP.isProbabilityMeasure
+  obtain ⟨σ, hσ, -, hστ⟩ := hτ.exists_isStoppingTime_ae_eq P
+  calc ∫⁻ ω, E (τ ω) (history (τ ω) ω) ∂P
+      = ∫⁻ ω, stoppedValue (fun t ω ↦ E t (history t ω)) (fun ω ↦ (σ ω : WithTop ℕ)) ω ∂P := by
+        refine lintegral_congr_ae ?_
+        filter_upwards [hστ] with ω hω
+        simp only [stoppedValue_natCast]
+        rw [hω]
+    _ ≤ 1 := hE.lintegral_le_one hσ (fun _ ↦ WithTop.coe_ne_top) ⟨κ, hκ, hP⟩
 
 end Khurana2026Test

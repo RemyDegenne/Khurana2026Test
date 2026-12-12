@@ -5,7 +5,7 @@ Authors: Remy Degenne
 -/
 module
 
-public import Khurana2026Test.KF2026.Defs
+public import Khurana2026Test.KF2026.PathLaw
 
 /-!
 # Lemma 2.2: the path law of a selection
@@ -13,7 +13,8 @@ public import Khurana2026Test.KF2026.Defs
 A family of universally measurable one-step laws `κ t : (Fin t → Y) → ∆(Y)` on a standard Borel
 space determines a unique path law `P^κ`: a probability measure on the paths under which `κ t` is
 the conditional law of the next observation given the history of length `t` [KF26, Lemma 2.2]. The
-paper states it for `K`-selections; the statement holds for every universally measurable family.
+paper states it for `K`-selections; the statement holds for every universally measurable family. The
+iterated-integral formula, which the paper states first, is `IsPathLaw.lintegral_history`.
 
 ## References
 
@@ -35,6 +36,7 @@ one-step laws has a unique path law. -/
 theorem lemma_2_2 {κ : (t : ℕ) → (Fin t → Y) → ProbabilityMeasure Y}
     (hκ : ∀ t, UniversallyMeasurable (κ t)) :
     ∃! P : Measure (ℕ → Y), IsPathLaw κ P := by
-  sorry
+  obtain ⟨P, hP⟩ := exists_isPathLaw hκ
+  exact ⟨P, hP, fun P' hP' ↦ hP'.eq hP hκ⟩
 
 end Khurana2026Test

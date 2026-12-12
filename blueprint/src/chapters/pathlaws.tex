@@ -12,16 +12,34 @@ A family of universally measurable one-step laws $\kappa_t : Y^t \to \Delta(Y)$ 
 
 \begin{proof}
 \uses{lem:borel-modification}
-Borel versions $\bar\kappa_t = \kappa_t$ almost surely under the successive history laws (Lemma~\ref{lem:borel-modification}), then the Ionescu--Tulcea theorem for the kernels $\bar\kappa_t$; uniqueness on the cylinders.
+\leanok
+Borel versions $\bar\kappa_t = \kappa_t$ almost surely under the successive history laws (Lemma~\ref{lem:borel-modification}), then the Ionescu--Tulcea theorem for the kernels $\bar\kappa_t$; for uniqueness, Borel versions under the sum of the history laws of two path laws, which are then both the law of the sequence with these kernels as conditional laws.
+\end{proof}
+
+\begin{lemma}
+\label{lem:iterated-integral}
+\uses{lem:path-law}
+\lean{Khurana2026Test.IsPathLaw.lintegral_history}
+\leanok
+For a universally measurable $f : Y^n \to [0, \infty]$, $\E_{P^\kappa}[f(Y_{1:n})] = \int \cdots \int f(y_{1:n})\,\kappa_{n-1}(y_{1:n-1}, dy_n) \cdots \kappa_0(\emptyset, dy_1)$ \cite[Lemma 2.2]{KF26}.
+\end{lemma}
+
+\begin{proof}
+\uses{lem:borel-modification}
+\leanok
+By induction on $n$, integrating the last observation against a Borel version of $\kappa_{n-1}$.
 \end{proof}
 
 \begin{lemma}
 \label{lem:stopping-modification}
+\lean{Khurana2026Test.IsBoundedUnivStoppingTime.exists_isStoppingTime_ae_eq}
+\leanok
 Under a probability measure $P$ on the paths, a bounded universally measurable stopping time is $P$-almost surely equal to a bounded stopping time of the filtration of the past \cite[Lemma B.1]{KF26}.
 \end{lemma}
 
 \begin{proof}
-Replace each set $\{\tau = t\}$ by a Borel set equal to it under the law of the history.
+\leanok
+Replace each set of histories with $\{\tau \le t\} = \{Y_{1:t} \in A_t\}$ by a Borel set equal to it under the law of the history, and take the first time at which the history is in these sets.
 \end{proof}
 
 \begin{lemma}
@@ -33,26 +51,47 @@ An e-process for $\mathcal P_K$ given by Borel functions of the history has robu
 
 \begin{proof}
 \uses{lem:stopping-modification}
+\leanok
 Lemma~\ref{lem:stopping-modification}, then validity of the e-process at the Borel stopping time.
 \end{proof}
 
 \begin{lemma}
 \label{lem:conditional-kernel}
 \uses{lem:path-law}
+\lean{Khurana2026Test.IsPathLaw.condLExp_history_succ, Khurana2026Test.IsPathLaw.setLIntegral_history_succ}
+\leanok
 For a $K$-selection $\kappa$ and a universally measurable $f : Y^t \times Y \to [0,\infty]$, $\E_{P^\kappa}[f(Y_{1:t}, Y_{t+1}) \mid \mathcal F_t] = \int f(Y_{1:t}, y)\,\kappa_t(Y_{1:t}, dy)$ almost surely \cite[Lemma B.4]{KF26}.
 \end{lemma}
 
 \begin{proof}
 \uses{lem:borel-modification}
-Borel modifications of $f$ and of $\kappa_t$ under the joint law, then truncation and monotone convergence.
+\leanok
+Borel modifications of $f$ and of $\kappa_t$ under the joint law, and the integral against a composition product.
+\end{proof}
+
+\begin{lemma}
+\label{lem:supermartingale-step}
+\uses{lem:path-law}
+\lean{Khurana2026Test.IsPathLaw.setLIntegral_history_succ_le}
+\leanok
+Let $f : Y^{t+1} \to [0, \infty]$ be universally measurable and $g : Y^t \to [0, \infty]$, with $T_t f \le g$ at every history of length $t$. Then $\E_{P^\kappa}[f(Y_{1:t+1}) \mathbf 1_A(Y_{1:t})] \le \E_{P^\kappa}[g(Y_{1:t}) \mathbf 1_A(Y_{1:t})]$ for every $K$-selection $\kappa$ and every universally measurable $A \subseteq Y^t$.
+\end{lemma}
+
+\begin{proof}
+\uses{lem:conditional-kernel}
+\leanok
+Lemma~\ref{lem:conditional-kernel}, and $\int f(s, y)\,\kappa_t(s, dy) \le T_t f(s)$ since $\kappa_t(s) \in K_t(s)$.
 \end{proof}
 
 \begin{lemma}
 \label{lem:first-contact}
-The first contact time of two universally measurable processes that agree at time $N$ is a bounded universally measurable stopping time \cite[Lemma B.5]{KF26}.
+\lean{Khurana2026Test.isBoundedUnivStoppingTime_firstContact, Khurana2026Test.apply_firstContact_eq, Khurana2026Test.apply_ne_of_lt_firstContact}
+\leanok
+The first contact time of two universally measurable processes that agree at time $N$ is a bounded universally measurable stopping time, at which they agree and before which they do not \cite[Lemma B.5]{KF26}.
 \end{lemma}
 
 \begin{proof}
-The contact sets are universally measurable.
+\leanok
+The contact sets are universally measurable, and so is the union over $j \le t$ of their pullbacks to the histories of length $t$.
 \end{proof}
 

@@ -1,5 +1,13 @@
 Khurana2026Test.lemma_2_2
+Khurana2026Test.IsPathLaw.lintegral_history
+Khurana2026Test.IsBoundedUnivStoppingTime.exists_isStoppingTime_ae_eq
 Khurana2026Test.lemma_3_1
+Khurana2026Test.IsPathLaw.condLExp_history_succ
+Khurana2026Test.IsPathLaw.setLIntegral_history_succ
+Khurana2026Test.IsPathLaw.setLIntegral_history_succ_le
+Khurana2026Test.isBoundedUnivStoppingTime_firstContact
+Khurana2026Test.apply_firstContact_eq
+Khurana2026Test.apply_ne_of_lt_firstContact
 Khurana2026Test.lemma_3_2
 Khurana2026Test.proposition_3_3
 Khurana2026Test.theorem_3_4
@@ -28,6 +36,9 @@ Khurana2026Test.example_6_3
 Khurana2026Test.example_6_4
 Khurana2026Test.example_6_4_interval
 Khurana2026Test.example_6_4_dirac
+MeasureTheory.UniversallyMeasurable.aemeasurable
+MeasureTheory.UniversallyMeasurable.exists_kernel_ae_eq
+MeasureTheory.ProbabilityMeasure.instCountablyGenerated
 Descriptive.Tree.HasMonotoneMap
 Descriptive.Tree.hasMonotoneMap_iff
 Descriptive.Tree.exists_rank_eq_succ

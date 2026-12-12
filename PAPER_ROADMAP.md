@@ -14,7 +14,7 @@ Paper: RemyDegenne/Khurana2026Test · LMLExplore 6e7d983ce1dc · LMLRoadmaps a61
 | R6 | Sums, finite sums and products by a Borel function of upper semianalytic functions with values in [0, ∞] | target | EValues 4.4 | PR #927 | `ForLMLExplore/MeasureTheory/Constructions/Polish/SemiAnalytic.lean` |
 | R7 | The laws on a Polish space with the weak topology: second countability, and the Giry σ-algebra as the Borel σ-algebra | exists | `MeasureTheory.instSecondCountableTopologyProbabilityMeasure` | – | |
 | R8 | The laws on a Polish space form a Polish space | staged | S1 | todo | `ForLMLExplore/MeasureTheory/Measure/ProbabilityMeasure/Polish.lean` |
-| R9 | Universally measurable sets and functions, and their Borel modifications | staged | S2 | todo | `ForLMLExplore/MeasureTheory/Measure/UniversallyMeasurable.lean` |
+| R9 | Universally measurable sets and functions, and their Borel modifications | staged | S2 | proved | `ForLMLExplore/MeasureTheory/Measure/UniversallyMeasurable.lean`, `ForLMLExplore/MeasureTheory/Measure/ProbabilityMeasure/CountablyGenerated.lean` |
 | R10 | Integration against a law preserves upper semianalytic functions | staged | S3 | todo | `ForLMLExplore/MeasureTheory/Constructions/Polish/SemianalyticIntegral.lean` |
 | R11 | Universally measurable near-maximizers of an upper semianalytic function over the sections of an analytic set | staged | S4 | todo | `ForLMLExplore/MeasureTheory/Constructions/Polish/SemianalyticSelection.lean` |
 | R12 | The first reflection theorem for coanalytic sets, and its dual form for analytic sets | staged | S5 | proved | `ForLMLExplore/SetTheory/Descriptive/Tree.lean`, `ForLMLExplore/MeasureTheory/Constructions/Polish/TreeRank.lean`, `ForLMLExplore/MeasureTheory/Constructions/Polish/Reflection.lean` |
@@ -26,7 +26,7 @@ Paper: RemyDegenne/Khurana2026Test · LMLExplore 6e7d983ce1dc · LMLRoadmaps a61
 | R18 | The sub-Gaussian null | exists | `ProbabilityTheory.subgaussianNull` | – | |
 | R19 | The Wasserstein distance: weak lower semicontinuity, the Kantorovich–Rubinstein inequality, the distance to a point mass | exists | `TauCeti.wassersteinEDist` | – | |
 | R20 | Histories, local models, selections, path laws, robust stopped values and Snell envelopes: the definitions | paper | | proved | `KF2026/Defs.lean` |
-| R21 | Area A: path laws of universally measurable selections, and bounded-stopping validity | paper | | todo | `KF2026/Lemma2_2.lean`, `KF2026/Lemma3_1.lean` |
+| R21 | Area A: path laws of universally measurable selections, and bounded-stopping validity | paper | | proved | `KF2026/PathLaw.lean`, `KF2026/StoppingTime.lean`, `KF2026/Lemma2_2.lean`, `KF2026/Lemma3_1.lean` |
 | R22 | Area B: the one-step upper expectation of an analytic local model | paper | | todo | `KF2026/Lemma3_2.lean` |
 | R23 | Area C: the finite-horizon and infinite-horizon robust Snell envelopes | paper | | todo | `KF2026/Proposition3_3.lean`, `KF2026/Theorem3_4.lean` |
 | R24 | Area D: Borel hulls with the same robust stopped-value cost, and the reflection of processes | paper | | todo | `KF2026/Proposition4_1.lean`, `KF2026/Proposition4_2.lean` |
@@ -77,10 +77,16 @@ Paper: RemyDegenne/Khurana2026Test · LMLExplore 6e7d983ce1dc · LMLRoadmaps a61
   `TauCeti.WassersteinSpace.isCompact_closure_of_isTightMeasureSet_of_exists_setLIntegral_edist_rpow_le`
   and Mathlib's `MeasureTheory.isTightMeasureSet_of_isCompact_closure`. The other route is the
   completeness of the Lévy–Prokhorov metric. Neither is written yet.
-- R9: the file has the definitions and the first lemmas. Lemma A.1 of [KF26] (`lem:borel-modification`)
-  is `UniversallyMeasurable.nullMeasurable` followed by Mathlib's `NullMeasurable.aemeasurable`, for a
-  countably generated codomain. Composition of universally measurable functions, and the histories and
-  concatenations of R21, still need API here.
+- R9: the file has the σ-algebra of the universally measurable sets, for which the universally
+  measurable functions are the measurable ones, closure under composition, pairs, countable suprema
+  and indicators, null measurability for every s-finite measure, Lemma A.1 of [KF26]
+  (`UniversallyMeasurable.aemeasurable`, and `exists_kernel_ae_eq` for the maps into the laws), and
+  the integral of a universally measurable function against a universally measurable family of laws.
+  - `CountablyGenerated.lean` has that the Giry σ-algebra of `ProbabilityMeasure α` is countably
+    generated when the σ-algebra of `α` is, with no topology. So Lemma A.1 for kernels, and Lemma 2.2
+    of [KF26], need only a countably generated space.
+  - Of S2, only the universal measurability of the analytic sets, and of the functions measurable for
+    the σ-algebra they generate, is not there: it goes with Lemma C.1 of [KF26], in R11.
 - R10: [BS96, Proposition 7.48]. With R6, the integral of `h` is the supremum over `n` of the dyadic
   sums `∑ k ∈ Icc 1 (n * 2 ^ n), 2⁻ⁿ * Q {y | k * 2⁻ⁿ < h (x, y)}`. What remains is that
   `(x, Q) ↦ Q {y | (x, y) ∈ A}` is upper semianalytic for an analytic `A`. Write `A` as the projection
@@ -130,6 +136,15 @@ Paper: RemyDegenne/Khurana2026Test · LMLExplore 6e7d983ce1dc · LMLRoadmaps a61
 - R19: `TauCeti.lowerSemicontinuous_wassersteinEDist`,
   `TauCeti.ofReal_integral_sub_integral_le_wassersteinEDist_one` (the inequality that the betting
   factors need) and `TauCeti.wassersteinEDist_dirac_left`.
+- R21: what the other areas use. `IsPathLaw.condLExp_history_succ` is Lemma B.4 of [KF26],
+  `IsPathLaw.setLIntegral_history_succ` its integrated form on the events of the past, and
+  `IsPathLaw.setLIntegral_history_succ_le` turns `T_t f ≤ g` into the supermartingale inequality of
+  Theorem 3.4 and Proposition 4.3. `exists_isPathLaw` gives a path law to every selection. For the
+  Snell argument of Proposition 3.3, `firstContact M E N` is the paper's `τ*`, with
+  `isBoundedUnivStoppingTime_firstContact`, `apply_firstContact_eq` and
+  `apply_ne_of_lt_firstContact`; `IsBoundedUnivStoppingTime.exists_setOf_lt_eq` writes `{t < τ}` as
+  an event of the history of length `t`. These lemmas ask that the functions of the histories are
+  universally measurable, which upper semianalytic ones are by Lemma C.1 (R11).
 - R21–R27 follow the areas of `notes/blueprint-outline.md`, so that rounds run in parallel can claim
   them. With the library items: A has R21 and R9; B has R22, R8, R10 and R11; C has R23; D has R24 and
   R12; E has R25; F1 has R26; F2 has R27 and R16. R12 depends on no other area.
@@ -172,6 +187,8 @@ between the definition by null measurability and measurability for that σ-algeb
   suprema;
 - for a countably generated codomain, the equality almost everywhere with a measurable function, for
   every s-finite measure [KF26, Lemma A.1];
+- that the Giry σ-algebra of `ProbabilityMeasure X` is countably generated when the σ-algebra of `X`
+  is, so that a universally measurable map into the laws is almost everywhere equal to a Markov kernel;
 - that analytic sets, and the functions measurable for the σ-algebra they generate, are universally
   measurable, from Tau Ceti's `MeasureTheory.AnalyticSet.nullMeasurableSet`;
 - on standard Borel spaces, that `x ↦ ∫⁻ y, f (x, y) ∂(κ x)` is universally measurable when `f` and the
