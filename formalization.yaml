@@ -72,7 +72,10 @@ status:
     Propositions 3.3, 4.1, 4.2 and 4.3 and Theorem 3.4, through the recursion of the robust Snell
     envelopes and bounded optional sampling (KF2026/Snell.lean) and Lemmas D.2 and D.3
     (KF2026/ParameterizedSnell.lean).
-  sorry_count: 5
+    Phase 2, area F2 (2026-12-12): Examples 6.2, 6.3 and 6.4 are proved, with Proposition E.2
+    (KF2026/PropositionE_2.lean), the tight e-variables of finitely many constraints and the weak
+    compactness of the sub-Gaussian null in ForLMLExplore/EValues/.
+  sorry_count: 0
   sorry_in_definitions: 0
 
 automation:
@@ -180,30 +183,30 @@ alignment:
     - source: "ex:fosd — Example 6.2"
       lean: "Khurana2026Test.example_6_2"
       module: "Khurana2026Test.KF2026.Example6_2"
-      status: "stated"
+      status: "proved"
       relation: "closeMatch"
       note: "Convexity of the local set is not stated."
     - source: "ex:subgaussian — Example 6.3"
       lean: "Khurana2026Test.example_6_3"
       module: "Khurana2026Test.KF2026.Example6_3"
-      status: "stated"
+      status: "proved"
       relation: "closeMatch"
       note: "Convexity of the local set is not stated."
     - source: "ex:wasserstein — Example 6.4"
       lean: "Khurana2026Test.example_6_4"
       module: "Khurana2026Test.KF2026.Example6_4"
-      status: "stated"
+      status: "proved"
       relation: "closeMatch"
       note: "rho > 0 without rho < diam; convexity and the duality formula are not stated."
     - source: "ex:wasserstein — Example 6.4 and Appendix E.3"
       lean: "Khurana2026Test.example_6_4_interval"
       module: "Khurana2026Test.KF2026.Example6_4"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
     - source: "ex:wasserstein — Example 6.4, (9)"
       lean: "Khurana2026Test.example_6_4_dirac"
       module: "Khurana2026Test.KF2026.Example6_4"
-      status: "stated"
+      status: "proved"
       relation: "hasPart"
       note: "The consequence of (9) that the ball around a point mass is a single expectation constraint."
     - source: "ex:analytic — Example 6.5"

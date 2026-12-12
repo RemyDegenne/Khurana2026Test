@@ -5,13 +5,40 @@ Area F2. Examples 6.2--6.4 and Appendices E.1--E.3 of \cite{KF26}.
 
 \begin{lemma}
 \label{lem:saturation}
-\uses{lem:affine-domination}
+\lean{Khurana2026Test.exists_ae_eq_add_of_finiteFeature, Khurana2026Test.not_isFiniteFeatureNull_of_not_finite_span, Khurana2026Test.not_isFiniteFeatureNull_of_forall_sum_ae_eq_zero}
+\leanok
 A one-step null with a law $Q_0$ and nonnegative Borel functions $E_\alpha$ with $\sup_{Q} \E_Q[E_\alpha] \le 1 = \E_{Q_0}[E_\alpha]$, spanning an infinite-dimensional space modulo $Q_0$, is not a finite-feature null \cite[Proposition E.2]{KF26}.
 \end{lemma}
 
 \begin{proof}
+\leanok
 \uses{lem:affine-domination}
-Each $E_\alpha$ equals its affine dominator $Q_0$-almost surely.
+If the null had a feature map $\Phi$ with values in $\R^d$, each $E_\alpha$ would be $Q_0$-almost surely an affine function of $\Phi$, by Lemma~\ref{lem:affine-domination}. These functions span a space of dimension at most $d + 1$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:fosd-closed}
+\lean{Khurana2026Test.mem_fosdLaws_iff_forall_lt, Khurana2026Test.isClosed_fosdLaws}
+\leanok
+The laws $Q$ on $[0,1]^2$ with $Q(x \le c) \le Q(z \le c)$ for every $c$ form a closed set for weak convergence \cite[Appendix E.2.1]{KF26}.
+\end{lemma}
+
+\begin{proof}
+\leanok
+Since $Q(z \le c)$ is continuous from the right in $c$, the condition is equivalent to $Q(x < c) \le Q(z \le c)$ for every $c$, that is, to $Q(x < c) + Q(z > c) \le 1$. Both sets are open, so each of these conditions is closed. The paper tests the two marginals on bounded continuous increasing functions instead.
+\end{proof}
+
+\begin{lemma}
+\label{lem:fosd-saturation}
+\lean{Khurana2026Test.uniformSquare_mem_fosdLaws, Khurana2026Test.lintegral_thresholdEVar, Khurana2026Test.measure_uniformSquare, Khurana2026Test.eq_zero_of_sum_thresholdEVar_ae_eq_zero, Khurana2026Test.not_isFiniteFeatureNull_fosdLaws}
+\leanok
+First-order stochastic dominance is not a finite-feature null \cite[Appendix E.2.1]{KF26}.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:saturation}
+Lemma~\ref{lem:saturation} with the uniform law on $[0,1]^2$ and the threshold e-variables $E_c = 1 + \indic\{x \le c\} - \indic\{z \le c\}$, for $c \in (0,1)$. If a combination of the $E_{c_i}$ with coefficients $a_i$ vanishes almost everywhere, take its difference at two points $(x, z)$ and $(x', z)$ with the same $z$, and with $x < c_j < x'$ not separated by another threshold: it is $a_j$.
 \end{proof}
 
 \begin{example}
@@ -22,8 +49,35 @@ Conditional first-order stochastic dominance \cite[Example 6.2]{KF26}.
 \end{example}
 
 \begin{proof}
-\uses{lem:nondomination, lem:saturation}
-Prokhorov; point masses below the diagonal; threshold e-variables under the uniform law on $[0,1]^2$ \cite[Appendix E.2.1]{KF26}.
+\leanok
+\uses{lem:nondomination, lem:fosd-closed, lem:fosd-saturation}
+Lemma~\ref{lem:fosd-closed} in the compact space $\Delta([0,1]^2)$ for the regularity, the point masses on the diagonal for the nondomination (Lemma~\ref{lem:nondomination}), and Lemma~\ref{lem:fosd-saturation}.
+\end{proof}
+
+\begin{lemma}
+\label{lem:subgaussian-nondominated}
+\lean{Khurana2026Test.twoPointLaw_mem_subGaussianLaws, Khurana2026Test.not_isLocallyDominated_subGaussianLaws}
+\leanok
+The $1$-sub-Gaussian laws are not dominated by one $\sigma$-finite measure \cite[Appendix E.2.2]{KF26}.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:nondomination}
+Lemma~\ref{lem:nondomination} with the laws $\frac12 \delta_{-x} + \frac12 \delta_x$, for $x \in (0,1)$, since $\cosh(\lambda x) \le e^{\lambda^2 x^2/2}$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:subgaussian-saturation}
+\lean{Khurana2026Test.lintegral_expEVar_stdGaussianLaw, Khurana2026Test.eq_zero_of_sum_expEVar_ae_eq_zero, Khurana2026Test.not_isFiniteFeatureNull_subGaussianLaws}
+\leanok
+Sub-Gaussianity is not a finite-feature null \cite[Appendix E.2.2]{KF26}.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:saturation}
+Lemma~\ref{lem:saturation} with $\Normal(0,1)$ and the e-variables $e^{\lambda y - \lambda^2/2}$. A combination that vanishes almost everywhere vanishes everywhere by continuity, and the functions $y \mapsto e^{\lambda y}$ are distinct characters of $\R$, hence linearly independent. The paper uses a Vandermonde determinant instead.
 \end{proof}
 
 \begin{example}
@@ -34,8 +88,58 @@ Conditional sub-Gaussianity \cite[Example 6.3]{KF26}.
 \end{example}
 
 \begin{proof}
-\uses{lem:nondomination, lem:saturation}
-Uniform tails and Prokhorov; symmetric two-point laws; exponential e-variables under $\Normal(0,1)$ \cite[Appendix E.2.2]{KF26}.
+\leanok
+\uses{lem:subgaussian-compact, lem:subgaussian-nondominated, lem:subgaussian-saturation}
+Lemmas~\ref{lem:subgaussian-compact}, \ref{lem:subgaussian-nondominated} and~\ref{lem:subgaussian-saturation}.
+\end{proof}
+
+\begin{lemma}
+\label{lem:wasserstein-regularity}
+\lean{Khurana2026Test.isClosed_wassersteinBall, Khurana2026Test.not_isLocallyDominated_wassersteinBall}
+\leanok
+On a compact metric space, a ball for $W_1$ is closed for weak convergence. If the space is uncountable and the radius positive, the ball is not locally dominated \cite[Appendix E.3]{KF26}.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:nondomination}
+$W_1(\cdot, P_0)$ is lower semicontinuous. For the second claim, Lemma~\ref{lem:nondomination} with the laws $(1-\eps)P_0 + \eps\delta_x$, whose distance to $P_0$ is at most $\eps D$, for $\eps = \rho/(D + \rho)$ and $D$ the diameter.
+\end{proof}
+
+\begin{lemma}
+\label{lem:kr-factors}
+\lean{Khurana2026Test.krFactor_nonneg, Khurana2026Test.integral_krFactor_le_one}
+\leanok
+For a $1$-Lipschitz $f$ and $0 \le \lambda \le 1/(D + \rho)$, the factor $1 + \lambda(f - \E_{P_0}[f] - \rho)$ is nonnegative, with mean at most $1$ under the laws of the ball \cite[Example 6.4]{KF26}.
+\end{lemma}
+
+\begin{proof}
+\leanok
+The easy half of the Kantorovich--Rubinstein duality: $\E_Q[f] - \E_{P_0}[f] \le W_1(Q, P_0)$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:boundary-law}
+\lean{Khurana2026Test.transportedLaw_mem_wassersteinBall, Khurana2026Test.integral_truncCoord_transportedLaw_sub}
+\leanok
+Let $P_0$ be a law on $[0,1]$ above $\alpha\,\mathrm{Leb}$ on $[a, a+d]$, with $[a, a + 2d] \subseteq [0,1]$, and let $Q^\star$ be obtained from $P_0$ by translating by $d$ this part of its mass. Then $W_1(Q^\star, P_0) \le \alpha d^2$, and $f_m(y) = \min(y, m)$ has $\E_{Q^\star}[f_m] - \E_{P_0}[f_m] = \alpha d^2$ for every $m \ge a + 2d$ \cite[Appendix E.3]{KF26}.
+\end{lemma}
+
+\begin{proof}
+\leanok
+For every bounded continuous $f$, $\E_{Q^\star}[f] - \E_{P_0}[f] = \alpha \int_a^{a+d} (f(x + d) - f(x))\,dx$. This is at most $\alpha d^2$ for a $1$-Lipschitz $f$, and the Kantorovich--Rubinstein duality gives the bound on $W_1$. For $f_m$ the integrand is $d$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:kr-independent}
+\lean{Khurana2026Test.ae_restrict_of_ae_transportedLaw, Khurana2026Test.eq_zero_of_sum_krFactor_truncCoord_ae_eq_zero}
+\leanok
+If $P_0 \ge c\,\mathrm{Leb}$ on $[a,b] \subseteq [0,1]$ with $\alpha < c$, the betting factors of the functions $f_m$, for $m \in (a + 2d, b)$, are linearly independent modulo $Q^\star$-almost sure equality.
+\end{lemma}
+
+\begin{proof}
+\leanok
+$Q^\star$ is above $(c - \alpha)\,\mathrm{Leb}$ on $[a,b]$, so a combination that vanishes $Q^\star$-almost surely vanishes on $(a,b)$ by continuity. Its second difference at the level $m_j$, for a small step, is a nonzero multiple of the coefficient of $f_{m_j}$, since the other functions $f_{m_i}$ are affine near $m_j$. The paper uses $f_0 + h_k$ for tent functions $h_k$ with disjoint supports instead.
 \end{proof}
 
 \begin{example}
@@ -46,7 +150,7 @@ A conditional Wasserstein ball: regularity, nondomination, Kantorovich--Rubinste
 \end{example}
 
 \begin{proof}
-\uses{lem:nondomination, lem:saturation}
-Lower semicontinuity of $W_1(\cdot, P_0)$; the laws $(1-\eps)P_0 + \eps\delta_x$; the easy Kantorovich--Rubinstein inequality; the boundary law $Q^\star$ and tent perturbations \cite[Appendix E.3]{KF26}.
+\leanok
+\uses{lem:saturation, lem:wasserstein-regularity, lem:kr-factors, lem:boundary-law, lem:kr-independent}
+Lemmas~\ref{lem:wasserstein-regularity} and~\ref{lem:kr-factors} for the first claims. For the obstruction, Lemma~\ref{lem:saturation} with $Q^\star$ for $d = (b-a)/4$ and $\alpha = \rho/d^2 < c$, and the betting factors of the functions $f_m$ (Lemmas~\ref{lem:boundary-law} and~\ref{lem:kr-independent}). Around a point mass, $W_1(Q, \delta_{y_0}) = \E_Q[d(Y, y_0)]$ \cite[Appendix E.3]{KF26}.
 \end{proof}
-

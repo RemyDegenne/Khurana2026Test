@@ -1,5 +1,7 @@
 module  -- shake: keep-all --deprecated_module: ignore
 
+public import Khurana2026Test.ForLMLExplore.EValues.ConstraintNull.Tight
+public import Khurana2026Test.ForLMLExplore.EValues.SubGaussian.Compact
 public import Khurana2026Test.ForLMLExplore.MeasureTheory.Constructions.Polish.Reflection
 public import Khurana2026Test.ForLMLExplore.MeasureTheory.Constructions.Polish.SemiAnalytic
 public import Khurana2026Test.ForLMLExplore.MeasureTheory.Constructions.Polish.SemianalyticIntegral
@@ -26,6 +28,7 @@ public import Khurana2026Test.KF2026.Proposition4_1
 public import Khurana2026Test.KF2026.Proposition4_2
 public import Khurana2026Test.KF2026.Proposition4_3
 public import Khurana2026Test.KF2026.PropositionE_1
+public import Khurana2026Test.KF2026.PropositionE_2
 public import Khurana2026Test.KF2026.PropositionE_3
 public import Khurana2026Test.KF2026.RunningExampleConcavification
 public import Khurana2026Test.KF2026.RunningExampleNonBorel
