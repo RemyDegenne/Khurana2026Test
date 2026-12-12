@@ -109,8 +109,10 @@ Chapters follow the independent areas, not the paper's sections.
   `σ`. Lemma B.4: the conditional-kernel identity for universally measurable integrands.
 - **B.** Lemma 3.2: `{T f > c}` is the projection of `graph ∩ {I > c}` with
   `I (s, Q) = ∫ f (s ⊕ y) dQ` usa (Lemma C.3); monotone convergence for usa (universally
-  measurable) integrands; Proposition C.4 by Jankov–von Neumann on
-  `{(s, Q) ∈ graph | I (s, Q) > v(s) - δ}`.
+  measurable) integrands; Proposition C.4 by Jankov–von Neumann at each level `d` of a countable
+  dense set, on `{(s, Q) ∈ graph | I (s, Q) > d}`, glued along the first `d` with
+  `v(s) - δ ≤ d < v(s)`. The set `{(s, Q) ∈ graph | I (s, Q) > v(s) - δ}` need not be analytic.
+  Done, round of 2026-12-12.
 - **C.** Proposition 3.3: bounded case by near-optimal selections and the first contact time, then
   truncation `E ∧ m`. Theorem 3.4: monotone limit of the finite-horizon envelopes, continuity from
   below of `T_t`, Lemma B.4 for the supermartingale property.

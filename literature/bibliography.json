@@ -14,5 +14,36 @@
     },
     "identifiers": {},
     "version": "2026-08-30"
+  },
+  "BS96": {
+    "uri": "http://www.athenasc.com/socbook.html",
+    "citation": {
+      "id": "BS96",
+      "type": "book",
+      "title": "Stochastic Optimal Control: The Discrete-Time Case",
+      "author": [
+        {"family": "Bertsekas", "given": "Dimitri P."},
+        {"family": "Shreve", "given": "Steven E."}
+      ],
+      "publisher": "Athena Scientific",
+      "ISBN": "1-886529-03-5",
+      "issued": {"date-parts": [[1996]]}
+    },
+    "identifiers": {}
+  },
+  "Kec95": {
+    "uri": "https://doi.org/10.1007/978-1-4612-4190-4",
+    "citation": {
+      "id": "Kec95",
+      "type": "book",
+      "title": "Classical Descriptive Set Theory",
+      "author": [{"family": "Kechris", "given": "Alexander S."}],
+      "collection-title": "Graduate Texts in Mathematics",
+      "volume": "156",
+      "publisher": "Springer",
+      "DOI": "10.1007/978-1-4612-4190-4",
+      "issued": {"date-parts": [[1995]]}
+    },
+    "identifiers": {"doi": "10.1007/978-1-4612-4190-4"}
   }
 }

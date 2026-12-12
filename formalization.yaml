@@ -66,7 +66,9 @@ status:
     measurable selections (KF2026/PathLaw.lean: Lemmas 2.2 and B.4), the bounded universally
     measurable stopping times (KF2026/StoppingTime.lean: Lemmas B.1 and B.5), and Lemma A.1 in
     ForLMLExplore/MeasureTheory/Measure/UniversallyMeasurable.lean.
-  sorry_count: 12
+    Phase 2, area B (2026-12-12): Lemma 3.2 is proved, with the Polish space of laws, the integrals
+    of upper semianalytic functions and their measurable near-maximizers in ForLMLExplore/.
+  sorry_count: 11
   sorry_in_definitions: 0
 
 automation:
@@ -115,7 +117,7 @@ alignment:
     - source: "lem:analytic-dp — Lemma 3.2"
       lean: "Khurana2026Test.lemma_3_2"
       module: "Khurana2026Test.KF2026.Lemma3_2"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
     - source: "prp:finite-horizon — Proposition 3.3"
       lean: "Khurana2026Test.proposition_3_3"

@@ -13,10 +13,10 @@ Paper: RemyDegenne/Khurana2026Test · LMLExplore 6e7d983ce1dc · LMLRoadmaps a61
 | R5 | Upper and lower semianalytic functions, their API, and the analytic sandwich | exists | `MeasureTheory.UpperSemianalytic` | – | `ForLMLExplore/MeasureTheory/Constructions/Polish/SemiAnalytic.lean` |
 | R6 | Sums, finite sums and products by a Borel function of upper semianalytic functions with values in [0, ∞] | target | EValues 4.4 | PR #927 | `ForLMLExplore/MeasureTheory/Constructions/Polish/SemiAnalytic.lean` |
 | R7 | The laws on a Polish space with the weak topology: second countability, and the Giry σ-algebra as the Borel σ-algebra | exists | `MeasureTheory.instSecondCountableTopologyProbabilityMeasure` | – | |
-| R8 | The laws on a Polish space form a Polish space | staged | S1 | todo | `ForLMLExplore/MeasureTheory/Measure/ProbabilityMeasure/Polish.lean` |
+| R8 | The laws on a Polish space form a Polish space | staged | S1 | proved | `ForLMLExplore/MeasureTheory/Measure/ProbabilityMeasure/Polish.lean` |
 | R9 | Universally measurable sets and functions, and their Borel modifications | staged | S2 | proved | `ForLMLExplore/MeasureTheory/Measure/UniversallyMeasurable.lean`, `ForLMLExplore/MeasureTheory/Measure/ProbabilityMeasure/CountablyGenerated.lean` |
-| R10 | Integration against a law preserves upper semianalytic functions | staged | S3 | todo | `ForLMLExplore/MeasureTheory/Constructions/Polish/SemianalyticIntegral.lean` |
-| R11 | Universally measurable near-maximizers of an upper semianalytic function over the sections of an analytic set | staged | S4 | todo | `ForLMLExplore/MeasureTheory/Constructions/Polish/SemianalyticSelection.lean` |
+| R10 | Integration against a law preserves upper semianalytic functions | staged | S3 | proved | `ForLMLExplore/MeasureTheory/Constructions/Polish/SemianalyticIntegral.lean` |
+| R11 | Universally measurable near-maximizers of an upper semianalytic function over the sections of an analytic set | staged | S4 | proved | `ForLMLExplore/MeasureTheory/Constructions/Polish/SemianalyticSelection.lean` |
 | R12 | The first reflection theorem for coanalytic sets, and its dual form for analytic sets | staged | S5 | proved | `ForLMLExplore/SetTheory/Descriptive/Tree.lean`, `ForLMLExplore/MeasureTheory/Constructions/Polish/TreeRank.lean`, `ForLMLExplore/MeasureTheory/Constructions/Polish/Reflection.lean` |
 | R13 | The Ionescu–Tulcea theorem | exists | `ProbabilityTheory.Kernel.traj` | – | |
 | R14 | Countably many pairwise disjoint sets of positive measure, for the nondomination criterion | exists | `MeasureTheory.Measure.countable_meas_pos_of_disjoint_iUnion` | – | |
@@ -27,7 +27,7 @@ Paper: RemyDegenne/Khurana2026Test · LMLExplore 6e7d983ce1dc · LMLRoadmaps a61
 | R19 | The Wasserstein distance: weak lower semicontinuity, the Kantorovich–Rubinstein inequality, the distance to a point mass | exists | `TauCeti.wassersteinEDist` | – | |
 | R20 | Histories, local models, selections, path laws, robust stopped values and Snell envelopes: the definitions | paper | | proved | `KF2026/Defs.lean` |
 | R21 | Area A: path laws of universally measurable selections, and bounded-stopping validity | paper | | proved | `KF2026/PathLaw.lean`, `KF2026/StoppingTime.lean`, `KF2026/Lemma2_2.lean`, `KF2026/Lemma3_1.lean` |
-| R22 | Area B: the one-step upper expectation of an analytic local model | paper | | todo | `KF2026/Lemma3_2.lean` |
+| R22 | Area B: the one-step upper expectation of an analytic local model | paper | | proved | `KF2026/Lemma3_2.lean` |
 | R23 | Area C: the finite-horizon and infinite-horizon robust Snell envelopes | paper | | todo | `KF2026/Proposition3_3.lean`, `KF2026/Theorem3_4.lean` |
 | R24 | Area D: Borel hulls with the same robust stopped-value cost, and the reflection of processes | paper | | todo | `KF2026/Proposition4_1.lean`, `KF2026/Proposition4_2.lean` |
 | R25 | Area E: test supermartingales are complete for locally defined sequential hypotheses | paper | | todo | `KF2026/Proposition4_3.lean`, `KF2026/Theorem5_1.lean` |
@@ -67,16 +67,10 @@ Paper: RemyDegenne/Khurana2026Test · LMLExplore 6e7d983ce1dc · LMLRoadmaps a61
 - R7: the Borel σ-algebra is `TauCeti.MeasureTheory.ProbabilityMeasure.borelSpace`. Metrizability is
   Mathlib's. Instance search finds the three for a Polish space with its Borel σ-algebra, hence also
   that the σ-algebra of the laws is countably generated, which R9 needs for the selections.
-- R8: at the pin instance search finds neither `PolishSpace (ProbabilityMeasure Y)` nor
-  `StandardBorelSpace (ProbabilityMeasure Y)`. One route is through Tau Ceti's Wasserstein space of
-  order `1` for a bounded complete metric of `Y`. It is complete
-  (`TauCeti.WassersteinSpace.instCompleteSpace`) and separable
-  (`TauCeti.WassersteinSpace.separableSpace`), and its topology is finer than the weak one
-  (`TauCeti.WassersteinSpace.continuous_toProbabilityMeasure`). The converse, for a bounded metric,
-  should follow from
-  `TauCeti.WassersteinSpace.isCompact_closure_of_isTightMeasureSet_of_exists_setLIntegral_edist_rpow_le`
-  and Mathlib's `MeasureTheory.isTightMeasureSet_of_isCompact_closure`. The other route is the
-  completeness of the Lévy–Prokhorov metric. Neither is written yet.
+- R8: proved through the completeness of the Lévy–Prokhorov metric
+  (`LevyProkhorov.instCompleteSpaceProbabilityMeasure`): a Cauchy sequence of laws is tight, then
+  Prokhorov's theorem. The file also has `StandardBorelSpace (ProbabilityMeasure X)` for the Giry
+  σ-algebra. S1 also asks for `FiniteMeasure X`, which is not done.
 - R9: the file has the σ-algebra of the universally measurable sets, for which the universally
   measurable functions are the measurable ones, closure under composition, pairs, countable suprema
   and indicators, null measurability for every s-finite measure, Lemma A.1 of [KF26]
@@ -87,26 +81,23 @@ Paper: RemyDegenne/Khurana2026Test · LMLExplore 6e7d983ce1dc · LMLRoadmaps a61
     of [KF26], need only a countably generated space.
   - Of S2, only the universal measurability of the analytic sets, and of the functions measurable for
     the σ-algebra they generate, is not there: it goes with Lemma C.1 of [KF26], in R11.
-- R10: [BS96, Proposition 7.48]. With R6, the integral of `h` is the supremum over `n` of the dyadic
-  sums `∑ k ∈ Icc 1 (n * 2 ^ n), 2⁻ⁿ * Q {y | k * 2⁻ⁿ < h (x, y)}`. What remains is that
-  `(x, Q) ↦ Q {y | (x, y) ∈ A}` is upper semianalytic for an analytic `A`. Write `A` as the projection
-  of a Borel `C ⊆ X × Y × (ℕ → ℕ)`: the mass exceeds `c` exactly when some law on `Y × (ℕ → ℕ)` with
-  first marginal `Q` gives mass more than `c` to the section of `C` at `x`, by R4. So the superlevel
-  set is the projection of a Borel set, where R8 is used for the laws on `Y` and on `Y × (ℕ → ℕ)`.
-- R11: [BS96, Proposition 7.50]. That the supremum `v` is upper semianalytic is
-  `UpperSemianalytic.biSup_right` or `iSup_right` (R5).
-  - **The proof sketched in the blueprint (`prp:near-maximizers`) has a gap.** It applies R4 to
-    `{(x, a) ∈ G | v x - δ < h (x, a)}`, which need not be analytic: `v` is only upper semianalytic, so
-    the sets `{v < c}` are coanalytic. [KF26, Proposition C.4] only cites [BS96], so this is not an
-    error of the paper.
-  - A proof for bounded `h`: for each integer `k`, the set `{(x, a) ∈ G | k δ < h (x, a)}` is analytic
-    and projects onto `{k δ < v}`. Let `φ k` be its selection by R4, and take `φ k` on
-    `{k δ < v ≤ (k + 1) δ}`. These sets are differences of analytic sets and they partition `X`, so the
-    selection is measurable for the σ-algebra that the analytic sets generate, hence universally
-    measurable.
-  - The item also has that upper semianalytic functions are universally measurable ([KF26, Lemma C.1],
-    `lem:usa-universally-measurable`), from R3, since the intervals `(c, ∞]` generate the Borel
-    σ-algebra.
+- R10: [BS96, Proposition 7.48], for a law and for a Markov kernel. The mass of the sections of an
+  analytic set comes from R4 and R8. For a function, the proof takes the mass of the region
+  `n t < f (x, y)` for the product of the law and of the uniform law on `[0, 1]`, so it does not use
+  the sums of R6, only the product by a constant. The file also has the Giry measurability of
+  `Q ↦ Q.map g` and of `Q ↦ Q.prod U`. S3 also asks for the lower semianalytic versions, which are not
+  done.
+- R11: [BS96, Proposition 7.50], with selections measurable for the σ-algebra that the analytic
+  sets generate, for values in `[0, ∞]`, bounded or not. It follows from
+  `UpperSemiAnalytic.exists_measurable_selection_lt`, the selection above a level `r x < v x`, for a
+  densely ordered second countable codomain, which should also give the `EReal` form of S4.
+  - The set `{(x, a) ∈ G | v x - δ < h (x, a)}` need not be analytic, since `v` is only upper
+    semianalytic. The proof applies R4 at each level of a countable dense set, and glues.
+  - The part of S4 on attained suprema is not done. It should follow from the composition of
+    universally measurable functions (`UniversallyMeasurable.comp`, R9): compose a selection of
+    `{((x, b), y) | (x, y) ∈ G, b ≤ f (x, y)}` with `x ↦ (x, v x)`.
+  - The item also has that analytic sets and upper semianalytic functions are universally measurable
+    ([KF26, Lemma C.1]).
 - R12: [Kec95, Theorem 35.10], and the dual form of Theorem D.1 of [KF26], which R24 uses as
   `MeasureTheory.exists_measurableSet_superset_of_coanalyticOnAnalytic`. Its hypothesis,
   `MeasureTheory.CoanalyticOnAnalytic`, tests only the families indexed by `ℕ → ℕ`, and

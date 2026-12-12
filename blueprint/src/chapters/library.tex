@@ -5,19 +5,25 @@ Library-shaped results, for \texttt{ForLMLExplore/}, each with the area that nee
 
 \begin{lemma}
 \label{lem:laws-polish}
+\lean{MeasureTheory.instPolishSpaceProbabilityMeasure, MeasureTheory.LevyProkhorov.instCompleteSpaceProbabilityMeasure}
+\leanok
 (Area B.) The probability measures on a Polish space, with the topology of weak convergence, form a Polish space \cite[Theorem 17.23]{Kec95}.
 \end{lemma}
 
 \begin{proof}
-A complete metric compatible with weak convergence, such as the Lévy--Prokhorov metric for a complete metric on the space.
+\leanok
+The Lévy--Prokhorov metric for a complete metric on the space is complete: a Cauchy sequence of laws is tight, so it has a convergent subsequence by Prokhorov's theorem.
 \end{proof}
 
 \begin{lemma}
 \label{lem:usa-universally-measurable}
+\lean{MeasureTheory.AnalyticSet.universallyMeasurableSet, MeasureTheory.UpperSemiAnalytic.universallyMeasurable, MeasureTheory.UpperSemiAnalytic.nullMeasurable}
+\leanok
 (Area B.) Analytic sets of a Polish space are universally measurable; so are upper semianalytic functions \cite[Lemma C.1]{KF26}.
 \end{lemma}
 
 \begin{proof}
+\leanok
 Analytic sets are null measurable for every finite measure.
 \end{proof}
 
