@@ -19,6 +19,7 @@ public import Khurana2026Test.KF2026.Example6_5
 public import Khurana2026Test.KF2026.Lemma2_2
 public import Khurana2026Test.KF2026.Lemma3_1
 public import Khurana2026Test.KF2026.Lemma3_2
+public import Khurana2026Test.KF2026.ParameterizedSnell
 public import Khurana2026Test.KF2026.PathLaw
 public import Khurana2026Test.KF2026.Proposition3_3
 public import Khurana2026Test.KF2026.Proposition4_1
@@ -28,6 +29,7 @@ public import Khurana2026Test.KF2026.PropositionE_1
 public import Khurana2026Test.KF2026.PropositionE_3
 public import Khurana2026Test.KF2026.RunningExampleConcavification
 public import Khurana2026Test.KF2026.RunningExampleNonBorel
+public import Khurana2026Test.KF2026.Snell
 public import Khurana2026Test.KF2026.StoppingTime
 public import Khurana2026Test.KF2026.Theorem3_4
 public import Khurana2026Test.KF2026.Theorem5_1

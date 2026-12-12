@@ -3,6 +3,32 @@
 
 Area E. Sections 4.2 and 5 of \cite{KF26}.
 
+\begin{lemma}
+\label{lem:alternating-process}
+\lean{Khurana2026Test.exists_snell_reflection, Khurana2026Test.exists_measurable_upperExp_le}
+\leanok
+A Borel process $E$ with robust stopped value at most $c$ is dominated at every history by a Borel process $G$ with $G_0 \le c$ and $T_t G_{t+1} \le G_t$ at every history.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{thm:usa-snell, prp:reflection, lem:optional-sampling, lem:analytic-dp}
+From $E^{(0)} = E$, let $M^{(n)}$ be the robust Snell envelope of $E^{(n)}$ (Theorem~\ref{thm:usa-snell}), whose robust stopped value is at most $M^{(n)}_0 \le c$ by Lemma~\ref{lem:optional-sampling}, and $E^{(n+1)}$ its reflection (Proposition~\ref{prp:reflection}). Then $T_t E^{(n)}_{t+1} \le T_t M^{(n)}_{t+1} \le M^{(n)}_t \le E^{(n+1)}_t$. Take $G = \sup_n E^{(n)}$, by continuity from below of $T_t$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:one-step-test-supermartingale}
+\lean{Khurana2026Test.isTestSupermartingale_of_upperExp_le}
+\leanok
+A Borel process $G$ with $G_0 \le 1$ and $T_t G_{t+1} \le G_t$ at every history is a test supermartingale for $\mathcal P_K$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:conditional-kernel}
+Lemma~\ref{lem:conditional-kernel}.
+\end{proof}
+
 \begin{proposition}
 \label{prp:alternating}
 \lean{Khurana2026Test.proposition_4_3}
@@ -11,8 +37,9 @@ Every Borel e-process for $\mathcal P_K$ is dominated at every history by a Bore
 \end{proposition}
 
 \begin{proof}
-\uses{thm:usa-snell, prp:reflection, lem:bounded-stopping-valid, lem:analytic-dp, lem:conditional-kernel}
-Alternate Theorem~\ref{thm:usa-snell} and Proposition~\ref{prp:reflection} from $E^{(0)} = E$, and take $G = \sup_n E^{(n)}$; continuity from below of $T_t$ and Lemma~\ref{lem:conditional-kernel}.
+\leanok
+\uses{lem:alternating-process, lem:one-step-test-supermartingale, lem:bounded-stopping-valid}
+The robust stopped value of the e-process is at most $1$ by Lemma~\ref{lem:bounded-stopping-valid}. Apply Lemma~\ref{lem:alternating-process} with $c = 1$, then Lemma~\ref{lem:one-step-test-supermartingale}.
 \end{proof}
 
 \begin{theorem}
@@ -23,7 +50,7 @@ Composite test supermartingales form a complete class for every locally defined 
 \end{theorem}
 
 \begin{proof}
+\leanok
 \uses{prp:alternating}
 Proposition~\ref{prp:alternating}; a process adapted to the filtration of the past is a Borel function of the history.
 \end{proof}
-

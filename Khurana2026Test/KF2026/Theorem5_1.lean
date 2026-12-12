@@ -5,8 +5,7 @@ Authors: Remy Degenne
 -/
 module
 
-public import Khurana2026Test.KF2026.Defs
-public import Khurana2026Test.ForLMLExplore.MeasureTheory.Constructions.Polish.SemiAnalytic
+public import Khurana2026Test.KF2026.Proposition4_3
 public import LMLExplore.EValues.EProcess.Basic
 public import LMLExplore.Probability.Martingale.TestSupermartingale
 public import LMLExplore.Probability.Process.Filtration
@@ -49,6 +48,15 @@ theorem theorem_5_1 (hK : IsAnalyticLocalModel K) :
     ∃ G : (t : ℕ) → (Fin t → Y) → ℝ≥0∞, (∀ t, Measurable (G t)) ∧ G 0 ![] ≤ 1 ∧
       (∀ t s, E t s ≤ G t s) ∧ (∀ t s, upperExp K t (G (t + 1)) s ≤ G t s) ∧
       IsTestSupermartingale (fun t ω ↦ G t (history t ω)) Filtration.piLT (localNull K) := by
-  sorry
+  refine ⟨fun E hE ↦ ?_, fun E hE ↦ proposition_4_3 hK hE⟩
+  -- an adapted process is given by measurable functions of the histories
+  have h_ex (t : ℕ) : ∃ f : (Fin t → Y) → ℝ≥0∞, Measurable f ∧ E t = f ∘ history t := by
+    have h := hE.adapted t
+    rw [piLT_eq_comap_history] at h
+    exact h.exists_eq_measurable_comp
+  choose f _ hEf using h_ex
+  obtain rfl : E = fun t ω ↦ f t (history t ω) := funext hEf
+  obtain ⟨G, -, -, hfG, -, hG⟩ := proposition_4_3 hK hE
+  exact ⟨_, hG, fun t ω ↦ hfG t (history t ω)⟩
 
 end Khurana2026Test

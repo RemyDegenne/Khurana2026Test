@@ -28,9 +28,9 @@ Paper: RemyDegenne/Khurana2026Test · LMLExplore 6e7d983ce1dc · LMLRoadmaps a61
 | R20 | Histories, local models, selections, path laws, robust stopped values and Snell envelopes: the definitions | paper | | proved | `KF2026/Defs.lean` |
 | R21 | Area A: path laws of universally measurable selections, and bounded-stopping validity | paper | | proved | `KF2026/PathLaw.lean`, `KF2026/StoppingTime.lean`, `KF2026/Lemma2_2.lean`, `KF2026/Lemma3_1.lean` |
 | R22 | Area B: the one-step upper expectation of an analytic local model | paper | | proved | `KF2026/Lemma3_2.lean` |
-| R23 | Area C: the finite-horizon and infinite-horizon robust Snell envelopes | paper | | todo | `KF2026/Proposition3_3.lean`, `KF2026/Theorem3_4.lean` |
-| R24 | Area D: Borel hulls with the same robust stopped-value cost, and the reflection of processes | paper | | todo | `KF2026/Proposition4_1.lean`, `KF2026/Proposition4_2.lean` |
-| R25 | Area E: test supermartingales are complete for locally defined sequential hypotheses | paper | | todo | `KF2026/Proposition4_3.lean`, `KF2026/Theorem5_1.lean` |
+| R23 | Area C: the finite-horizon and infinite-horizon robust Snell envelopes | paper | | proved | `KF2026/Snell.lean`, `KF2026/Proposition3_3.lean`, `KF2026/Theorem3_4.lean` |
+| R24 | Area D: Borel hulls with the same robust stopped-value cost, and the reflection of processes | paper | | proved | `KF2026/ParameterizedSnell.lean`, `KF2026/Proposition4_1.lean`, `KF2026/Proposition4_2.lean` |
+| R25 | Area E: test supermartingales are complete for locally defined sequential hypotheses | paper | | proved | `KF2026/Proposition4_3.lean`, `KF2026/Theorem5_1.lean` |
 | R26 | Area F1: the bounded conditional mean model and its analytic extension | paper | | proved | `KF2026/BoundedMean.lean`, `KF2026/PropositionE_1.lean`, `KF2026/PropositionE_3.lean`, `KF2026/RunningExampleConcavification.lean`, `KF2026/RunningExampleNonBorel.lean`, `KF2026/Example6_1.lean`, `KF2026/Example6_5.lean` |
 | R27 | Area F2: stochastic dominance, sub-Gaussianity, Wasserstein balls, and the finite-feature obstruction | paper | | todo | `KF2026/Example6_2.lean`, `KF2026/Example6_3.lean`, `KF2026/Example6_4.lean` |
 
@@ -86,7 +86,9 @@ Paper: RemyDegenne/Khurana2026Test · LMLExplore 6e7d983ce1dc · LMLRoadmaps a61
   `n t < f (x, y)` for the product of the law and of the uniform law on `[0, 1]`, so it does not use
   the sums of R6, only the product by a constant. The file also has the Giry measurability of
   `Q ↦ Q.map g` and of `Q ↦ Q.prod U`. S3 also asks for the lower semianalytic versions, which are not
-  done.
+  done. `UpperSemiAnalytic.lintegral_prod_right` and
+  `AnalyticSet.upperSemiAnalytic_measure_prodMk_left_sfinite` are the versions for a fixed s-finite
+  measure, which R24 uses for the Lebesgue measure.
 - R11: [BS96, Proposition 7.50], with selections measurable for the σ-algebra that the analytic
   sets generate, for values in `[0, ∞]`, bounded or not. It follows from
   `UpperSemiAnalytic.exists_measurable_selection_lt`, the selection above a level `r x < v x`, for a
@@ -136,6 +138,10 @@ Paper: RemyDegenne/Khurana2026Test · LMLExplore 6e7d983ce1dc · LMLRoadmaps a61
   `apply_ne_of_lt_firstContact`; `IsBoundedUnivStoppingTime.exists_setOf_lt_eq` writes `{t < τ}` as
   an event of the history of length `t`. These lemmas ask that the functions of the histories are
   universally measurable, which upper semianalytic ones are by Lemma C.1 (R11).
+- R23: for an upper semianalytic process, the time-zero value of the robust Snell envelope is the
+  robust stopped value (`snell_zero_eq_robustStoppedValue`). R24 uses this identity to show that the
+  cost of the sections of an analytic set is upper semianalytic in the parameter, so it does not
+  repeat the proof of Proposition 3.3, and needs no truncation.
 - R21–R27 follow the areas of `notes/blueprint-outline.md`, so that rounds run in parallel can claim
   them. With the library items: A has R21 and R9; B has R22, R8, R10 and R11; C has R23; D has R24 and
   R12; E has R25; F1 has R26; F2 has R27 and R16. R12 depends on no other area.

@@ -12,6 +12,8 @@ public import Mathlib.MeasureTheory.Measure.FiniteMeasureProd
 public import Mathlib.Probability.Kernel.MeasurableLIntegral
 public import TauCeti.MeasureTheory.MeasurableSpace.Analytic
 public import TauCeti.MeasureTheory.MeasurableSpace.Uniformization
+import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
+import Mathlib.MeasureTheory.Measure.WithDensityFinite
 
 /-!
 # Integrals of upper semianalytic functions
@@ -38,6 +40,9 @@ the truncations `min n f`.
 * `MeasureTheory.UpperSemiAnalytic.lintegral_probabilityMeasure`,
   `MeasureTheory.UpperSemiAnalytic.lintegral_kernel`: the integral of an upper semianalytic function
   against a law, and against a Markov kernel, is upper semianalytic.
+* `MeasureTheory.UpperSemiAnalytic.lintegral_prod_right`,
+  `MeasureTheory.AnalyticSet.upperSemiAnalytic_measure_prodMk_left_sfinite`: the same for a fixed
+  s-finite measure, such as the Lebesgue measure.
 
 ## References
 
@@ -221,5 +226,50 @@ lemma UpperSemiAnalytic.lintegral_kernel [MeasurableSpace X] [BorelSpace X] {f :
   hf.lintegral_probabilityMeasure.comp_measurable
     (g := fun x ↦ (x, (⟨κ x, inferInstance⟩ : ProbabilityMeasure Y)))
     (measurable_id.prodMk κ.measurable.subtype_mk)
+
+/-- The integral of an upper semianalytic function over one of its two variables, against an
+s-finite measure, is upper semianalytic. -/
+lemma UpperSemiAnalytic.lintegral_prod_right {f : X × Y → ℝ≥0∞} (hf : UpperSemiAnalytic f)
+    (ν : Measure Y) [SFinite ν] : UpperSemiAnalytic fun x ↦ ∫⁻ y, f (x, y) ∂ν := by
+  rcases eq_or_ne ν 0 with rfl | hν
+  · simpa using upperSemiAnalytic_const (0 : ℝ≥0∞)
+  have : NeZero ν := ⟨hν⟩
+  -- `ν` has a density `g` with respect to a probability measure `ν.toFinite`
+  let g : Y → ℝ≥0∞ := ν.rnDeriv ν.toFinite
+  have hg : Measurable g := Measure.measurable_rnDeriv _ _
+  have hfg : UpperSemiAnalytic fun p : X × Y ↦ g p.2 * f p := by
+    borelize X
+    exact hf.ennreal_mul_left (hg.comp measurable_snd)
+  let Q : ProbabilityMeasure Y := ⟨ν.toFinite, inferInstance⟩
+  convert hfg.lintegral_probabilityMeasure.comp_continuous (g := fun x ↦ (x, Q))
+    (Continuous.prodMk_left Q) using 2 with x
+  have hfx : AEMeasurable (fun y ↦ f (x, y)) ν.toFinite :=
+    ((hf.comp_continuous (Continuous.prodMk_right x)).nullMeasurable _).aemeasurable
+  change _ = ∫⁻ y, (g * fun y ↦ f (x, y)) y ∂ν.toFinite
+  rw [← lintegral_withDensity_eq_lintegral_mul₀ hg.aemeasurable hfx,
+    Measure.withDensity_rnDeriv_eq _ _ (absolutelyContinuous_toFinite ν)]
+
+omit [PolishSpace X] in
+/-- A function that is constant on an analytic set and `0` outside is upper semianalytic
+[KF26, Lemma C.1]. -/
+lemma AnalyticSet.upperSemiAnalytic_indicator_const {A : Set X} (hA : AnalyticSet A) (b : ℝ≥0∞) :
+    UpperSemiAnalytic (A.indicator fun _ ↦ b) := by
+  intro c
+  by_cases hc : c < b
+  · convert hA using 1
+    ext x
+    by_cases hx : x ∈ A <;> simp [hx, hc]
+  · convert analyticSet_empty using 1
+    ext x
+    by_cases hx : x ∈ A <;> simp [hx, hc]
+
+/-- The mass that an s-finite measure gives to the sections of an analytic set is upper
+semianalytic. -/
+lemma AnalyticSet.upperSemiAnalytic_measure_prodMk_left_sfinite {A : Set (X × Y)}
+    (hA : AnalyticSet A) (ν : Measure Y) [SFinite ν] :
+    UpperSemiAnalytic fun x ↦ ν (Prod.mk x ⁻¹' A) := by
+  convert (hA.upperSemiAnalytic_indicator_const 1).lintegral_prod_right ν using 2 with x
+  rw [← lintegral_indicator_one₀ ((hA.preimage (Continuous.prodMk_right x)).nullMeasurableSet ν)]
+  rfl
 
 end MeasureTheory

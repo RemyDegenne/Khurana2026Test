@@ -4,23 +4,42 @@
 Area D. Section 4.1 and Appendix D of \cite{KF26}.
 
 \begin{lemma}
-\label{lem:section-lengths}
-For an analytic $D \subseteq Z \times H \times \R$, the truncated section lengths are bounded and upper semianalytic jointly in the parameter and the history, and increase to the section lengths \cite[Lemma D.2]{KF26}.
+\label{lem:integral-sfinite}
+\lean{MeasureTheory.UpperSemiAnalytic.lintegral_prod_right, MeasureTheory.AnalyticSet.upperSemiAnalytic_indicator_const, MeasureTheory.AnalyticSet.upperSemiAnalytic_measure_prodMk_left_sfinite}
+\leanok
+For Polish spaces $X$ and $Y$, $h : X \times Y \to [0, \infty]$ upper semianalytic and an s-finite measure $\nu$ on $Y$, $x \mapsto \int h(x, y)\,\nu(dy)$ is upper semianalytic. In particular $x \mapsto \nu(A_x)$ is, for an analytic $A \subseteq X \times Y$.
 \end{lemma}
 
 \begin{proof}
+\leanok
 \uses{lem:integral-usa}
-Lemma~\ref{lem:integral-usa} for the normalized Lebesgue measure on $[-m, m]$.
+$\nu$ has a density with respect to a probability measure, and the product of an upper semianalytic function and of a Borel one is upper semianalytic; Lemma~\ref{lem:integral-usa}.
+\end{proof}
+
+\begin{lemma}
+\label{lem:section-lengths}
+\lean{Khurana2026Test.upperSemiAnalytic_sectionLength_prodMk}
+\leanok
+For an analytic $D \subseteq Z \times H \times \R$, the section lengths $(z, s) \mapsto \lambda(D_{z, s})$ are upper semianalytic jointly in the parameter and the history \cite[Lemma D.2]{KF26}.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:integral-sfinite}
+Lemma~\ref{lem:integral-sfinite} for the Lebesgue measure. The truncation to $[0, m]$ of the paper is not needed.
 \end{proof}
 
 \begin{lemma}
 \label{lem:parameterized-value}
-For an analytic $D \subseteq Z \times H \times \R$, $z \mapsto C(D_z)$ is upper semianalytic \cite[Lemma D.3]{KF26}.
+\lean{Khurana2026Test.upperSemiAnalytic_robustStoppedValue, Khurana2026Test.upperSemiAnalytic_robustStoppedValue_sectionLength}
+\leanok
+If $F_t : Z \times Y^t \to [0, \infty]$ is upper semianalytic for every $t$, the robust stopped value of the process $F_t(z, \cdot)$ is an upper semianalytic function of $z$. In particular, for an analytic $D \subseteq Z \times H \times \R$, $z \mapsto C(D_z)$ is upper semianalytic \cite[Lemma D.3]{KF26}.
 \end{lemma}
 
 \begin{proof}
-\uses{lem:section-lengths, lem:analytic-dp, prp:near-maximizers}
-The parameterized finite-horizon recursion of the truncated section lengths is upper semianalytic, and its value is the finite-horizon robust stopped value; $C(D_z)$ is the countable supremum over the horizons and truncations.
+\leanok
+\uses{lem:section-lengths, lem:integral-usa, prp:near-maximizers, lem:snell-value}
+The recursion of the robust Snell envelope preserves upper semianalyticity jointly in $z$ and the history, by Lemma~\ref{lem:integral-usa} and a projection as in Lemma~\ref{lem:analytic-dp}. By Lemma~\ref{lem:snell-value}, the robust stopped value is the supremum over the horizons of the time-zero values of the envelopes.
 \end{proof}
 
 \begin{proposition}
@@ -31,8 +50,9 @@ An analytic $D \subseteq H \times \R$ is contained in a Borel $B$ with the same 
 \end{proposition}
 
 \begin{proof}
+\leanok
 \uses{lem:parameterized-value, thm:dual-reflection}
-The property $C(S) \le C(D)$ is $\Pi^1_1$ on $\Sigma^1_1$ by Lemma~\ref{lem:parameterized-value}; Theorem~\ref{thm:dual-reflection}. When $C(D) = \infty$, take $B$ the whole space.
+The property $C(S) \le C(D)$ of $S \subseteq H \times \R$ is $\Pi^1_1$ on $\Sigma^1_1$ by Lemma~\ref{lem:parameterized-value}, where $H \times \R$ is the disjoint union of the $Y^t \times \R$, a Polish space. Theorem~\ref{thm:dual-reflection} gives a Borel $B \supseteq D$ with $C(B) \le C(D)$, and $C$ is monotone.
 \end{proof}
 
 \begin{proposition}
@@ -43,7 +63,7 @@ An upper semianalytic process whose robust stopped value is at most its time-zer
 \end{proposition}
 
 \begin{proof}
+\leanok
 \uses{prp:borel-hull}
-Proposition~\ref{prp:borel-hull} for the strict subgraph $\{(s,u) : 0 \le u < X(s)\}$, and $R(s) = \lambda(B_s)$; the constant $\infty$ when $X_0 = \infty$.
+Proposition~\ref{prp:borel-hull} for the strict subgraph $\{(s,u) : 0 \le u < X(s)\}$, whose section lengths are $X$, and $R(s) = \lambda(B_s)$. Then $X_0 \le R_0 \le C(B) \le X_0$, the second inequality by stopping at time $0$.
 \end{proof}
-

@@ -115,15 +115,19 @@ Chapters follow the independent areas, not the paper's sections.
   Done, round of 2026-12-12.
 - **C.** Proposition 3.3: bounded case by near-optimal selections and the first contact time, then
   truncation `E ∧ m`. Theorem 3.4: monotone limit of the finite-horizon envelopes, continuity from
-  below of `T_t`, Lemma B.4 for the supermartingale property.
+  below of `T_t`, Lemma B.4 for the supermartingale property. Done, round of 2026-12-12, with the
+  identity `snell K E 0 = robustStoppedValue K E` for a usa `E`, from bounded optional sampling.
 - **D.** Theorem D.1 is proved (2026-12-12), from Tau Ceti's boundedness theorem for trees and the
   comparison of trees by length-preserving monotone maps. A Choquet-capacity route fails, as `C` is
   not continuous along decreasing compacts in general. Lemma D.3 by the parameterized finite-horizon
-  recursion; then Proposition 4.1 with `Φ_q(S) := C(S) ≤ q`, and Proposition 4.2 from the strict
-  subgraph `{(s, u) | 0 ≤ u < X s}` (and `R = ∞` when `X₀ = ∞`).
+  recursion and the identity of area C, without the truncation of the section lengths; then
+  Proposition 4.1 with `Φ(S) := C(S) ≤ C(D)`, and Proposition 4.2 from the strict subgraph
+  `{(s, u) | 0 ≤ u < X s}`. Neither `C(D) = ∞` nor `X₀ = ∞` needs a separate case. Done, round of
+  2026-12-12.
 - **E.** Proposition 4.3: alternate Theorem 3.4 and Proposition 4.2 from `E⁽⁰⁾ = E`, take
   `G = sup_n E⁽ⁿ⁾`; continuity from below of `T_t`. Theorem 5.1: Proposition 4.3, and for a path
-  process the factorization of `Filtration.piLT t`-measurable maps through `history t`.
+  process the factorization of `Filtration.piLT t`-measurable maps through `history t`. Done, round
+  of 2026-12-12.
 - **F1.** Concavification by Jensen and two-point laws; the non-Borel step by the laws `Q_a`;
   Example 6.1 by weak closedness of the mean constraint and Proposition E.1 with the laws `Q_x`;
   Example 6.5 by sections at `δ_{m+ε}` and Proposition E.3.

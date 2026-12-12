@@ -3,6 +3,32 @@
 
 Area C. Section 3 of \cite{KF26}.
 
+\begin{lemma}
+\label{lem:snell-recursion}
+\lean{Khurana2026Test.upperSemiAnalytic_finiteSnell, Khurana2026Test.upperSemiAnalytic_snell, Khurana2026Test.finiteSnell_mono_horizon, Khurana2026Test.iSup_finiteSnell, Khurana2026Test.upperExp_snell_le}
+\leanok
+For an analytic local model and an upper semianalytic process $E$, the robust Snell envelopes $M^{(N)}$ and $M = \sup_N M^{(N)}$ are upper semianalytic, $M^{(N)}$ is monotone in $N$, $E \mapsto M^{(N)}$ is continuous along increasing sequences of upper semianalytic processes, and $T_t M_{t+1} \le M_t$ at every history \cite[Section 3]{KF26}.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:analytic-dp}
+By induction on the number of steps before the horizon, from Lemma~\ref{lem:analytic-dp}. For the last claim, $T_t M_{t+1} = \sup_N T_t M^{(N)}_{t+1}$ by continuity from below, and $T_t M^{(N)}_{t+1} \le M^{(N)}_t$ for $N > t$ by the recursion.
+\end{proof}
+
+\begin{lemma}
+\label{lem:optional-sampling}
+\lean{Khurana2026Test.robustStoppedValue_le_of_upperExp_le}
+\leanok
+If the $G_t$ are universally measurable and $T_t G_{t+1} \le G_t$ at every history, then $\E_{P^\kappa}[G_\tau] \le G_0$ for every $K$-selection $\kappa$ and every bounded universally measurable stopping time $\tau$.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:conditional-kernel}
+By Lemma~\ref{lem:conditional-kernel} on the event $\{t < \tau\}$, a condition on the history of length $t$, $\E_{P^\kappa}[G_{(t+1) \wedge \tau}] \le \E_{P^\kappa}[G_{t \wedge \tau}]$.
+\end{proof}
+
 \begin{proposition}
 \label{prp:finite-horizon}
 \lean{Khurana2026Test.proposition_3_3}
@@ -11,8 +37,9 @@ If an upper semianalytic process has robust stopped value at most $c$, its finit
 \end{proposition}
 
 \begin{proof}
-\uses{lem:analytic-dp, lem:first-contact, lem:conditional-kernel, lem:path-law}
-For bounded rewards, $\delta_t$-maximizing selections and the first contact time make $M^{(N)}_{t \wedge \tau^*} + \sum_{j < t \wedge \tau^*} \delta_j$ a submartingale; then truncate the rewards.
+\leanok
+\uses{lem:snell-recursion, lem:analytic-dp, lem:first-contact, lem:conditional-kernel, lem:path-law}
+For bounded rewards and $\delta > 0$, take $\delta$-maximizing selections $\kappa_t$ for $T_t M^{(N)}_{t+1}$, and let $\tau^*$ be the first contact time of $M^{(N)}$ and $E$. On $\{t < \tau^*\}$, $M^{(N)}_t = T_t M^{(N)}_{t+1}$, hence $\E_{P^\kappa}[M^{(N)}_{t \wedge \tau^*}] \le \E_{P^\kappa}[M^{(N)}_{(t+1) \wedge \tau^*}] + \delta$, and $M^{(N)}_0 \le \E_{P^\kappa}[E_{\tau^*}] + N \delta$. Then truncate the rewards, by the continuity of Lemma~\ref{lem:snell-recursion}.
 \end{proof}
 
 \begin{theorem}
@@ -23,7 +50,20 @@ The infinite-horizon robust Snell envelope of an upper semianalytic process with
 \end{theorem}
 
 \begin{proof}
-\uses{prp:finite-horizon, lem:analytic-dp, lem:conditional-kernel}
-Monotone limit of the finite-horizon envelopes (Proposition~\ref{prp:finite-horizon}), continuity from below of $T_t$, and Lemma~\ref{lem:conditional-kernel}.
+\leanok
+\uses{prp:finite-horizon, lem:snell-recursion, lem:conditional-kernel}
+Monotone limit of the finite-horizon envelopes (Proposition~\ref{prp:finite-horizon}), continuity from below of $T_t$ (Lemma~\ref{lem:snell-recursion}), and Lemma~\ref{lem:conditional-kernel}.
 \end{proof}
 
+\begin{lemma}
+\label{lem:snell-value}
+\lean{Khurana2026Test.snell_zero_eq_robustStoppedValue}
+\leanok
+For an upper semianalytic process, the time-zero value $M_0$ of the infinite-horizon robust Snell envelope is the robust stopped value.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{prp:finite-horizon, lem:snell-recursion, lem:optional-sampling}
+Proposition~\ref{prp:finite-horizon} gives $M_0 \le \sup_{\kappa, \tau} \E_{P^\kappa}[E_\tau]$. Conversely, $\E_{P^\kappa}[E_\tau] \le \E_{P^\kappa}[M_\tau] \le M_0$ by Lemma~\ref{lem:optional-sampling}.
+\end{proof}
