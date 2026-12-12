@@ -1,0 +1,29 @@
+\chapter{The robust Snell envelope}
+\label{chap:snell}
+
+Area C. Section 3 of \cite{KF26}.
+
+\begin{proposition}
+\label{prp:finite-horizon}
+\lean{Khurana2026Test.proposition_3_3}
+\leanok
+If an upper semianalytic process has robust stopped value at most $c$, its finite-horizon robust Snell envelopes have time-zero value at most $c$ \cite[Proposition 3.3]{KF26}.
+\end{proposition}
+
+\begin{proof}
+\uses{lem:analytic-dp, lem:first-contact, lem:conditional-kernel, lem:path-law}
+For bounded rewards, $\delta_t$-maximizing selections and the first contact time make $M^{(N)}_{t \wedge \tau^*} + \sum_{j < t \wedge \tau^*} \delta_j$ a submartingale; then truncate the rewards.
+\end{proof}
+
+\begin{theorem}
+\label{thm:usa-snell}
+\lean{Khurana2026Test.theorem_3_4}
+\leanok
+The infinite-horizon robust Snell envelope of an upper semianalytic process with robust stopped value at most $c$ is upper semianalytic, dominates it, has time-zero value at most $c$, satisfies $T_t M_{t+1} \le M_t$ at every history, and is a supermartingale under every path law of a $K$-selection \cite[Theorem 3.4]{KF26}.
+\end{theorem}
+
+\begin{proof}
+\uses{prp:finite-horizon, lem:analytic-dp, lem:conditional-kernel}
+Monotone limit of the finite-horizon envelopes (Proposition~\ref{prp:finite-horizon}), continuity from below of $T_t$, and Lemma~\ref{lem:conditional-kernel}.
+\end{proof}
+

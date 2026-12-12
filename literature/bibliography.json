@@ -1,14 +1,18 @@
 {
-  "PAPERKEY": {
-    "uri": "",
+  "KF26": {
+    "uri": "https://dronakhurana.github.io/files/complete-class-ASH.pdf",
     "citation": {
-      "id": "PAPERKEY",
-      "type": "article",
-      "title": "<title of the paper>",
-      "author": [{"family": "<family name>", "given": "<given name>"}],
+      "id": "KF26",
+      "type": "paper-conference",
+      "title": "Test supermartingales are complete for locally defined sequential hypotheses",
+      "author": [
+        {"family": "Khurana", "given": "Drona"},
+        {"family": "Frongillo", "given": "Rafael"}
+      ],
+      "container-title": "NeurIPS 2026 Workshop E-Values: From Statistics to ML",
       "issued": {"date-parts": [[2026]]}
     },
     "identifiers": {},
-    "version": ""
+    "version": "2026-08-30"
   }
 }

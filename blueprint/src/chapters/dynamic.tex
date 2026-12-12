@@ -1,0 +1,37 @@
+\chapter{The one-step upper expectation}
+\label{chap:dynamic}
+
+Area B. Proofs from Appendix C of \cite{KF26}.
+
+\begin{lemma}
+\label{lem:integral-usa}
+\uses{lem:laws-polish}
+For $h : X \times Y \to [0,\infty]$ upper semianalytic on standard Borel spaces, $(x, Q) \mapsto \int h(x, y)\,Q(dy)$ is upper semianalytic on $X \times \Delta(Y)$ \cite[Lemma C.3]{KF26}.
+\end{lemma}
+
+\begin{proof}
+\cite[Proposition 7.48]{BS96}.
+\end{proof}
+
+\begin{proposition}
+\label{prp:near-maximizers}
+\uses{lem:usa-universally-measurable}
+For an analytic $G \subseteq X \times A$ with nonempty sections and a bounded upper semianalytic $h$, $v(x) = \sup\{h(x,a) : (x,a) \in G\}$ is upper semianalytic and has universally measurable $\delta$-maximizing selectors for every $\delta > 0$ \cite[Proposition C.4]{KF26}.
+\end{proposition}
+
+\begin{proof}
+Jankov--von Neumann uniformization of $\{(x, a) \in G : h(x, a) > v(x) - \delta\}$ \cite[Proposition 7.50]{BS96}.
+\end{proof}
+
+\begin{lemma}
+\label{lem:analytic-dp}
+\lean{Khurana2026Test.lemma_3_2}
+\leanok
+For an analytic local model and an upper semianalytic $f$, $T_t f$ is upper semianalytic, $T_t$ is monotone and continuous along increasing sequences of upper semianalytic functions, and bounded $f$ have universally measurable $\delta$-maximizing selections of $K$ \cite[Lemma 3.2]{KF26}.
+\end{lemma}
+
+\begin{proof}
+\uses{lem:integral-usa, prp:near-maximizers, lem:usa-universally-measurable}
+The superlevel sets of $T_t f$ are projections of $\operatorname{Gr}(K) \cap \{I > a\}$ with $I$ upper semianalytic (Lemma~\ref{lem:integral-usa}); monotone convergence for universally measurable integrands; Proposition~\ref{prp:near-maximizers}.
+\end{proof}
+

@@ -1,0 +1,49 @@
+\chapter{Reflection into the Borel class}
+\label{chap:reflection}
+
+Area D. Section 4.1 and Appendix D of \cite{KF26}.
+
+\begin{lemma}
+\label{lem:section-lengths}
+For an analytic $D \subseteq Z \times H \times \R$, the truncated section lengths are bounded and upper semianalytic jointly in the parameter and the history, and increase to the section lengths \cite[Lemma D.2]{KF26}.
+\end{lemma}
+
+\begin{proof}
+\uses{lem:integral-usa}
+Lemma~\ref{lem:integral-usa} for the normalized Lebesgue measure on $[-m, m]$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:parameterized-value}
+For an analytic $D \subseteq Z \times H \times \R$, $z \mapsto C(D_z)$ is upper semianalytic \cite[Lemma D.3]{KF26}.
+\end{lemma}
+
+\begin{proof}
+\uses{lem:section-lengths, lem:analytic-dp, prp:near-maximizers}
+The parameterized finite-horizon recursion of the truncated section lengths is upper semianalytic, and its value is the finite-horizon robust stopped value; $C(D_z)$ is the countable supremum over the horizons and truncations.
+\end{proof}
+
+\begin{proposition}
+\label{prp:borel-hull}
+\lean{Khurana2026Test.proposition_4_1}
+\leanok
+An analytic $D \subseteq H \times \R$ is contained in a Borel $B$ with the same robust stopped-value cost \cite[Proposition 4.1]{KF26}.
+\end{proposition}
+
+\begin{proof}
+\uses{lem:parameterized-value, thm:dual-reflection}
+The property $C(S) \le C(D)$ is $\Pi^1_1$ on $\Sigma^1_1$ by Lemma~\ref{lem:parameterized-value}; Theorem~\ref{thm:dual-reflection}. When $C(D) = \infty$, take $B$ the whole space.
+\end{proof}
+
+\begin{proposition}
+\label{prp:reflection}
+\lean{Khurana2026Test.proposition_4_2}
+\leanok
+An upper semianalytic process whose robust stopped value is at most its time-zero value is dominated by a Borel process with the same time-zero value and robust stopped value at most it \cite[Proposition 4.2]{KF26}.
+\end{proposition}
+
+\begin{proof}
+\uses{prp:borel-hull}
+Proposition~\ref{prp:borel-hull} for the strict subgraph $\{(s,u) : 0 \le u < X(s)\}$, and $R(s) = \lambda(B_s)$; the constant $\infty$ when $X_0 = \infty$.
+\end{proof}
+

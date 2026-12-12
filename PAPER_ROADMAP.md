@@ -1,6 +1,6 @@
-# Paper roadmap: <title of the paper>
+# Paper roadmap: Test supermartingales are complete for locally defined sequential hypotheses
 
-Paper: PAPEROWNER/PAPERREPO · LMLExplore none · LMLRoadmaps none · Refreshed never
+Paper: RemyDegenne/Khurana2026Test · LMLExplore none · LMLRoadmaps none · Refreshed never
 
 ## Items
 

@@ -1,7 +1,7 @@
 # A paper project on top of LMLExplore. LMLExplore brings Mathlib, Tau Ceti and LML at the versions
 # it pins: never require them here, or at other revisions (`scripts/check-pins.sh` checks).
-name = "PaperLib"
-defaultTargets = ["PaperLib"]
+name = "Khurana2026Test"
+defaultTargets = ["Khurana2026Test"]
 lintDriver = "batteries/runLinter"
 
 [leanOptions]
@@ -25,7 +25,7 @@ name = "checkdecls"
 git = "https://github.com/PatrickMassot/checkdecls.git"
 
 [[lean_lib]]
-name = "PaperLib"
+name = "Khurana2026Test"
 
 # Comparator (https://github.com/leanprover/comparator) challenge and solution modules for the
 # headline results listed in formalization.yaml; see comparator/README.md. One library with a stub
@@ -39,4 +39,22 @@ leanOptions = { weak.linter.mathlibStandardSet = false, weak.linter.style.header
 globs = [
   "Comparator",
   "Solution",
+  "Challenge_lemma_2_2",
+  "Challenge_lemma_3_1",
+  "Challenge_lemma_3_2",
+  "Challenge_proposition_3_3",
+  "Challenge_theorem_3_4",
+  "Challenge_proposition_4_1",
+  "Challenge_proposition_4_2",
+  "Challenge_proposition_4_3",
+  "Challenge_theorem_5_1",
+  "Challenge_running_example_concavification",
+  "Challenge_running_example_non_borel",
+  "Challenge_example_6_1",
+  "Challenge_example_6_2",
+  "Challenge_example_6_3",
+  "Challenge_example_6_4",
+  "Challenge_example_6_4_interval",
+  "Challenge_example_6_4_dirac",
+  "Challenge_example_6_5",
 ]

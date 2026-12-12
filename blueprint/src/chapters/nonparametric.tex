@@ -1,0 +1,52 @@
+\chapter{Nonparametric conditional nulls}
+\label{chap:nonparametric}
+
+Area F2. Examples 6.2--6.4 and Appendices E.1--E.3 of \cite{KF26}.
+
+\begin{lemma}
+\label{lem:saturation}
+\uses{lem:affine-domination}
+A one-step null with a law $Q_0$ and nonnegative Borel functions $E_\alpha$ with $\sup_{Q} \E_Q[E_\alpha] \le 1 = \E_{Q_0}[E_\alpha]$, spanning an infinite-dimensional space modulo $Q_0$, is not a finite-feature null \cite[Proposition E.2]{KF26}.
+\end{lemma}
+
+\begin{proof}
+\uses{lem:affine-domination}
+Each $E_\alpha$ equals its affine dominator $Q_0$-almost surely.
+\end{proof}
+
+\begin{example}
+\label{ex:fosd}
+\lean{Khurana2026Test.example_6_2}
+\leanok
+Conditional first-order stochastic dominance \cite[Example 6.2]{KF26}.
+\end{example}
+
+\begin{proof}
+\uses{lem:nondomination, lem:saturation}
+Prokhorov; point masses below the diagonal; threshold e-variables under the uniform law on $[0,1]^2$ \cite[Appendix E.2.1]{KF26}.
+\end{proof}
+
+\begin{example}
+\label{ex:subgaussian}
+\lean{Khurana2026Test.example_6_3}
+\leanok
+Conditional sub-Gaussianity \cite[Example 6.3]{KF26}.
+\end{example}
+
+\begin{proof}
+\uses{lem:nondomination, lem:saturation}
+Uniform tails and Prokhorov; symmetric two-point laws; exponential e-variables under $\Normal(0,1)$ \cite[Appendix E.2.2]{KF26}.
+\end{proof}
+
+\begin{example}
+\label{ex:wasserstein}
+\lean{Khurana2026Test.example_6_4, Khurana2026Test.example_6_4_interval, Khurana2026Test.example_6_4_dirac}
+\leanok
+A conditional Wasserstein ball: regularity, nondomination, Kantorovich--Rubinstein betting factors, a finite-feature obstruction around a diffuse law on $[0,1]$, and the single constraint around a point mass \cite[Example 6.4]{KF26}.
+\end{example}
+
+\begin{proof}
+\uses{lem:nondomination, lem:saturation}
+Lower semicontinuity of $W_1(\cdot, P_0)$; the laws $(1-\eps)P_0 + \eps\delta_x$; the easy Kantorovich--Rubinstein inequality; the boundary law $Q^\star$ and tent perturbations \cite[Appendix E.3]{KF26}.
+\end{proof}
+

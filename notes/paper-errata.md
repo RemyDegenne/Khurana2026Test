@@ -1,4 +1,4 @@
-# Errata of <title of the paper>
+# Errata of *Test supermartingales are complete for locally defined sequential hypotheses*
 
 Errors found in the paper while formalizing it, with their corrections. Each entry gives where the
 error is (the revision of the paper, the result, the page or equation), the error, the correction,

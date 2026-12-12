@@ -1,0 +1,12 @@
+{
+    "challenge_module": "Challenge_running_example_concavification",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "Khurana2026Test.running_example_concavification"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ]
+}

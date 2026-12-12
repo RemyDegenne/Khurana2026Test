@@ -1,0 +1,12 @@
+{
+    "challenge_module": "Challenge_lemma_3_2",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "Khurana2026Test.lemma_3_2"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ]
+}

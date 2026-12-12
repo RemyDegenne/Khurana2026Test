@@ -1,0 +1,12 @@
+{
+    "challenge_module": "Challenge_example_6_4_dirac",
+    "solution_module": "Solution",
+    "theorem_names": [
+        "Khurana2026Test.example_6_4_dirac"
+    ],
+    "permitted_axioms": [
+        "propext",
+        "Quot.sound",
+        "Classical.choice"
+    ]
+}

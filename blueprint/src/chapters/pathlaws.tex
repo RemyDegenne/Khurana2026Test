@@ -1,0 +1,58 @@
+\chapter{Path laws and stopping times}
+\label{chap:pathlaws}
+
+Area A. Proofs from Appendices A and B of \cite{KF26}.
+
+\begin{lemma}
+\label{lem:path-law}
+\lean{Khurana2026Test.lemma_2_2}
+\leanok
+A family of universally measurable one-step laws $\kappa_t : Y^t \to \Delta(Y)$ on a standard Borel space has a unique path law $P^\kappa$: under $P^\kappa$, $\kappa_t$ is the conditional law of the next observation given the history of length $t$ \cite[Lemma 2.2]{KF26}.
+\end{lemma}
+
+\begin{proof}
+\uses{lem:borel-modification}
+Borel versions $\bar\kappa_t = \kappa_t$ almost surely under the successive history laws (Lemma~\ref{lem:borel-modification}), then the Ionescu--Tulcea theorem for the kernels $\bar\kappa_t$; uniqueness on the cylinders.
+\end{proof}
+
+\begin{lemma}
+\label{lem:stopping-modification}
+Under a probability measure $P$ on the paths, a bounded universally measurable stopping time is $P$-almost surely equal to a bounded stopping time of the filtration of the past \cite[Lemma B.1]{KF26}.
+\end{lemma}
+
+\begin{proof}
+Replace each set $\{\tau = t\}$ by a Borel set equal to it under the law of the history.
+\end{proof}
+
+\begin{lemma}
+\label{lem:bounded-stopping-valid}
+\lean{Khurana2026Test.lemma_3_1}
+\leanok
+An e-process for $\mathcal P_K$ given by Borel functions of the history has robust stopped value at most $1$ \cite[Lemma 3.1]{KF26}.
+\end{lemma}
+
+\begin{proof}
+\uses{lem:stopping-modification}
+Lemma~\ref{lem:stopping-modification}, then validity of the e-process at the Borel stopping time.
+\end{proof}
+
+\begin{lemma}
+\label{lem:conditional-kernel}
+\uses{lem:path-law}
+For a $K$-selection $\kappa$ and a universally measurable $f : Y^t \times Y \to [0,\infty]$, $\E_{P^\kappa}[f(Y_{1:t}, Y_{t+1}) \mid \mathcal F_t] = \int f(Y_{1:t}, y)\,\kappa_t(Y_{1:t}, dy)$ almost surely \cite[Lemma B.4]{KF26}.
+\end{lemma}
+
+\begin{proof}
+\uses{lem:borel-modification}
+Borel modifications of $f$ and of $\kappa_t$ under the joint law, then truncation and monotone convergence.
+\end{proof}
+
+\begin{lemma}
+\label{lem:first-contact}
+The first contact time of two universally measurable processes that agree at time $N$ is a bounded universally measurable stopping time \cite[Lemma B.5]{KF26}.
+\end{lemma}
+
+\begin{proof}
+The contact sets are universally measurable.
+\end{proof}
+
