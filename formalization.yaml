@@ -58,7 +58,9 @@ status:
     Phase 1 (2026-12-12): 18 headline results stated with sorry, in 16 files of
     Khurana2026Test/KF2026/, listed in alignment.statements with their blueprint labels; the
     objects are in KF2026/Defs.lean, and the library-shaped definitions in ForLMLExplore/.
-  sorry_count: 18
+    Phase 2: area F1 (2026-12-12), the running example of Section 3.1 and Examples 6.1 and 6.5, is
+    proved, with Propositions E.1 and E.3.
+  sorry_count: 14
   sorry_in_definitions: 0
 
 automation:
@@ -148,19 +150,19 @@ alignment:
     - source: "thm:running-concave — Section 3.1, running example"
       lean: "Khurana2026Test.running_example_concavification"
       module: "Khurana2026Test.KF2026.RunningExampleConcavification"
-      status: "stated"
+      status: "proved"
       relation: "exactMatch"
       note: "The least concave majorant at m as the infimum of the concave majorants."
     - source: "thm:running-non-borel — Section 3.1, running example"
       lean: "Khurana2026Test.running_example_non_borel"
       module: "Khurana2026Test.KF2026.RunningExampleNonBorel"
-      status: "stated"
+      status: "proved"
       relation: "broadMatch"
       note: "Every B in [0,1]^2, not only Borel ones."
     - source: "ex:bounded-mean — Example 6.1"
       lean: "Khurana2026Test.example_6_1"
       module: "Khurana2026Test.KF2026.Example6_1"
-      status: "stated"
+      status: "proved"
       relation: "closeMatch"
       note: "Convexity of the local set is not stated."
     - source: "ex:fosd — Example 6.2"
@@ -195,6 +197,6 @@ alignment:
     - source: "ex:analytic — Example 6.5"
       lean: "Khurana2026Test.example_6_5"
       module: "Khurana2026Test.KF2026.Example6_5"
-      status: "stated"
+      status: "proved"
       relation: "closeMatch"
       note: "The graph is not measurable for the product sigma-algebra; convexity of the values is not stated."

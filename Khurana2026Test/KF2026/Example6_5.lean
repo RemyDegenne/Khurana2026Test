@@ -6,6 +6,14 @@ Authors: Remy Degenne
 module
 
 public import Khurana2026Test.KF2026.Defs
+public import Mathlib.MeasureTheory.Measure.DiracProba
+import Khurana2026Test.KF2026.BoundedMean
+import Khurana2026Test.KF2026.PropositionE_1
+import Khurana2026Test.KF2026.PropositionE_3
+import LMLExplore.MeasureTheory.Measure.ProbabilityMeasure.Separable
+import Mathlib.MeasureTheory.Measure.Prokhorov
+import TauCeti.MeasureTheory.Constructions.Polish.Analytic
+import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Borel
 
 /-!
 # Example 6.5: a genuinely analytic extension of bounded conditional means
@@ -47,6 +55,166 @@ def latentModel (m ε : ℝ) (C : Set unitInterval) (t : ℕ) (s : Fin t → uni
     Set (ProbabilityMeasure unitInterval) :=
   {Q | Q ∈ boundedMeanLaws m ∨ s ∈ lastInSet C t ∧ Q ∈ meanBandLaws m ε}
 
+/-- The laws with mean `m` have mean within `ε ≥ 0` of `m`. -/
+lemma boundedMeanLaws_subset_meanBandLaws {m ε : ℝ} (hε : 0 ≤ ε) :
+    boundedMeanLaws m ⊆ meanBandLaws m ε := by
+  intro Q hQ
+  have hQ' : ∫ y, (y : ℝ) ∂Q.toMeasure = m := hQ
+  simpa [meanBandLaws, hQ'] using hε
+
+/-- The laws on `[0, 1]` with mean within `ε` of `m` form a compact set. -/
+lemma isCompact_meanBandLaws (m ε : ℝ) : IsCompact (meanBandLaws m ε) :=
+  isCompact_setOf_mean_mem (isClosed_le (f := fun x ↦ |x - m|) (by fun_prop) continuous_const)
+
+/-- The set `C_t` is the preimage of `C` by the last coordinate. -/
+lemma lastInSet_succ (C : Set unitInterval) (t : ℕ) :
+    lastInSet C (t + 1) = (fun s ↦ s (Fin.last t)) ⁻¹' C := by
+  ext s
+  refine ⟨fun ⟨i, hi, his⟩ ↦ ?_, fun hs ↦ ⟨Fin.last t, rfl, hs⟩⟩
+  have : i = Fin.last t := Fin.ext (Nat.succ_injective hi)
+  rwa [this] at his
+
+/-- For a nonempty history of constant value `y`, the last observation is in `C` when `y` is. -/
+lemma const_mem_lastInSet_iff {C : Set unitInterval} {t : ℕ} (ht : 1 ≤ t) {y : unitInterval} :
+    (fun _ ↦ y) ∈ lastInSet C t ↔ y ∈ C := by
+  obtain ⟨t, rfl⟩ := Nat.exists_eq_add_of_le' ht
+  rw [lastInSet_succ]
+  rfl
+
+/-- If `C` is not Borel, the set `C_t` is not, for `t ≥ 1` [KF26, Appendix E.4]. -/
+lemma not_measurableSet_lastInSet {C : Set unitInterval} (hC : ¬ MeasurableSet C) {t : ℕ}
+    (ht : 1 ≤ t) : ¬ MeasurableSet (lastInSet C t) := by
+  intro h
+  have hpre : (fun (y : unitInterval) (_ : Fin t) ↦ y) ⁻¹' lastInSet C t = C :=
+    ext fun _ ↦ const_mem_lastInSet_iff ht
+  exact hC (hpre ▸ h.preimage (by fun_prop))
+
+/-- If `C` is analytic, the set `C_t` is [KF26, Appendix E.4]. -/
+lemma analyticSet_lastInSet {C : Set unitInterval} (hC : AnalyticSet C) (t : ℕ) :
+    AnalyticSet (lastInSet C t) := by
+  rcases t with _ | t
+  · have : lastInSet C 0 = ∅ := eq_empty_of_forall_notMem fun s ⟨i, _⟩ ↦ i.elim0
+    exact this ▸ analyticSet_empty
+  · exact lastInSet_succ C t ▸ hC.preimage (continuous_apply _)
+
+/-- The values of `K_an` contain the laws with mean `m`. -/
+lemma boundedMeanLaws_subset_latentModel (m ε : ℝ) (C : Set unitInterval) (t : ℕ)
+    (s : Fin t → unitInterval) : boundedMeanLaws m ⊆ latentModel m ε C t s :=
+  fun _ ↦ Or.inl
+
+/-- The graph of `K_an` is `(Y^t × K_=) ∪ (C_t × K_band)` [KF26, Appendix E.4]. -/
+lemma localGraph_latentModel (m ε : ℝ) (C : Set unitInterval) (t : ℕ) :
+    localGraph (latentModel m ε C) t =
+      univ ×ˢ boundedMeanLaws m ∪ lastInSet C t ×ˢ meanBandLaws m ε := by
+  ext p
+  simp [localGraph, latentModel]
+
+/-- The extended bounded mean model is an analytic local model [KF26, Example 6.5]. -/
+lemma isAnalyticLocalModel_latentModel {m ε : ℝ} (hm : m ∈ Icc 0 1) {C : Set unitInterval}
+    (hC : AnalyticSet C) : IsAnalyticLocalModel (latentModel m ε C) := by
+  have hpol : PolishSpace (ProbabilityMeasure unitInterval) := by
+    let := TopologicalSpace.metrizableSpaceMetric (ProbabilityMeasure unitInterval)
+    infer_instance
+  refine fun t ↦ ⟨fun s ↦ (boundedMeanLaws_nonempty hm).mono
+    (boundedMeanLaws_subset_latentModel m ε C t s), ?_⟩
+  rw [localGraph_latentModel]
+  exact (isClosed_univ.analyticSet.prod (isCompact_boundedMeanLaws m).isClosed.analyticSet).union
+    ((analyticSet_lastInSet hC t).prod (isCompact_meanBandLaws m ε).isClosed.analyticSet)
+
+/-- The values of the extended bounded mean model are compact [KF26, Example 6.5]. -/
+lemma isCompact_latentModel (m ε : ℝ) (C : Set unitInterval) (t : ℕ) (s : Fin t → unitInterval) :
+    IsCompact (latentModel m ε C t s) := by
+  by_cases hs : s ∈ lastInSet C t
+  · have : latentModel m ε C t s = boundedMeanLaws m ∪ meanBandLaws m ε := by
+      ext Q; simp [latentModel, hs]
+    exact this ▸ (isCompact_boundedMeanLaws m).union (isCompact_meanBandLaws m ε)
+  · have : latentModel m ε C t s = boundedMeanLaws m := by ext Q; simp [latentModel, hs]
+    exact this ▸ isCompact_boundedMeanLaws m
+
+/-- The point mass at `m + ε`, which is in `[0, 1]`, is a value of `K_an` exactly after the
+histories whose last observation lies in `C` [KF26, Appendix E.4]. -/
+lemma diracProba_mem_latentModel_iff {m ε : ℝ} (hε : 0 < ε) (hmε : m + ε ∈ Icc 0 1)
+    {C : Set unitInterval} {t : ℕ} {s : Fin t → unitInterval} :
+    diracProba ⟨m + ε, hmε⟩ ∈ latentModel m ε C t s ↔ s ∈ lastInSet C t := by
+  have h1 : ∫ y : unitInterval, (y : ℝ)
+      ∂(diracProba (⟨m + ε, hmε⟩ : unitInterval)).toMeasure = m + ε :=
+    diracProba_mem_boundedMeanLaws ⟨m + ε, hmε⟩
+  simp only [latentModel, boundedMeanLaws, meanBandLaws, mem_ofPred_eq, h1]
+  simp [hε.ne', abs_of_pos hε]
+
+/-- If `C` is not Borel, the graph of `K_an` is not, at any time `t ≥ 1`: its section at the point
+mass at `m + ε` is `C_t` [KF26, Appendix E.4]. -/
+lemma not_measurableSet_localGraph_latentModel {m ε : ℝ} (hε : 0 < ε) (hmε : m + ε ∈ Icc 0 1)
+    {C : Set unitInterval} (hC : ¬ MeasurableSet C) {t : ℕ} (ht : 1 ≤ t) :
+    ¬ MeasurableSet (localGraph (latentModel m ε C) t) := by
+  intro h
+  refine not_measurableSet_lastInSet hC ht ?_
+  have hpre : (fun s ↦ (s, diracProba ⟨m + ε, hmε⟩)) ⁻¹' localGraph (latentModel m ε C) t =
+      lastInSet C t := ext fun _ ↦ diracProba_mem_latentModel_iff hε hmε
+  exact hpre ▸ h.preimage (by fun_prop)
+
+/-- The mean of a law on `[0, 1]`, as a Lebesgue integral. -/
+lemma lintegral_coe_unitInterval (Q : ProbabilityMeasure unitInterval) :
+    ∫⁻ y, ENNReal.ofReal (y : ℝ) ∂Q.toMeasure = ENNReal.ofReal (∫ y, (y : ℝ) ∂Q.toMeasure) :=
+  (ofReal_integral_eq_lintegral_ofReal (integrable_coe_unitInterval Q)
+    (Filter.Eventually.of_forall fun y ↦ unitInterval.nonneg y)).symm
+
+/-- The one-step upper expectation of the last observation under `K_an` is `m + ε 1_{C_t}`
+[KF26, Example 6.5]. -/
+lemma upperExp_latentModel {m ε : ℝ} (hm : 0 ≤ m) (hε : 0 < ε) (hmε : m + ε ∈ Icc 0 1)
+    (C : Set unitInterval) (t : ℕ) (s : Fin t → unitInterval) :
+    upperExp (latentModel m ε C) t (fun x ↦ ENNReal.ofReal (x (Fin.last t) : ℝ)) s =
+      ENNReal.ofReal m + (lastInSet C t).indicator (fun _ ↦ ENNReal.ofReal ε) s := by
+  simp only [upperExp, Fin.snoc_last, lintegral_coe_unitInterval]
+  by_cases hs : s ∈ lastInSet C t
+  · rw [indicator_of_mem hs, ← ENNReal.ofReal_add hm hε.le]
+    refine le_antisymm (iSup₂_le fun Q hQ ↦ ENNReal.ofReal_le_ofReal ?_) ?_
+    · have hQ' : |∫ y, (y : ℝ) ∂Q.toMeasure - m| ≤ ε :=
+        hQ.elim (fun h ↦ boundedMeanLaws_subset_meanBandLaws hε.le h) And.right
+      linarith [(abs_le.1 hQ').2]
+    · refine le_iSup₂_of_le _ ((diracProba_mem_latentModel_iff hε hmε).2 hs) ?_
+      exact (congrArg ENNReal.ofReal (diracProba_mem_boundedMeanLaws ⟨m + ε, hmε⟩)).ge
+  · rw [indicator_of_notMem hs, add_zero]
+    refine le_antisymm (iSup₂_le fun Q hQ ↦ ?_) ?_
+    · exact (congrArg ENNReal.ofReal (hQ.resolve_right fun h ↦ hs h.1)).le
+    · have hm' : m ∈ Icc (0 : ℝ) 1 := ⟨hm, by linarith [hmε.2]⟩
+      refine le_iSup₂_of_le _ (Or.inl (diracProba_mem_boundedMeanLaws ⟨m, hm'⟩)) ?_
+      exact (congrArg ENNReal.ofReal (diracProba_mem_boundedMeanLaws ⟨m, hm'⟩)).ge
+
+/-- If `C` is not Borel, no Borel map is a `δ`-optimal selection of `K_an` for the last observation,
+for `δ < ε / 2`: the histories after which the selected law has mean above `m + ε / 2` would be
+`C_t` [KF26, Appendix E.4]. -/
+lemma not_measurable_of_near_optimal {m ε δ : ℝ} (hm : 0 ≤ m) (hδ : 0 < δ) (hδε : δ < ε / 2)
+    (hmε : m + ε ∈ Icc 0 1) {C : Set unitInterval} (hC : ¬ MeasurableSet C) {t : ℕ} (ht : 1 ≤ t)
+    {κ : (Fin t → unitInterval) → ProbabilityMeasure unitInterval}
+    (hκ : ∀ s, κ s ∈ latentModel m ε C t s)
+    (hopt : ∀ s, upperExp (latentModel m ε C) t
+        (fun x ↦ ENNReal.ofReal (x (Fin.last t) : ℝ)) s ≤
+      ∫⁻ y, ENNReal.ofReal (y : ℝ) ∂(κ s).toMeasure + ENNReal.ofReal δ) :
+    ¬ Measurable κ := by
+  intro hmeas
+  have hε : 0 < ε := by linarith
+  refine not_measurableSet_lastInSet hC ht ?_
+  have hset : lastInSet C t = {s | ENNReal.ofReal (m + ε / 2) <
+      ∫⁻ y, ENNReal.ofReal (y : ℝ) ∂(κ s).toMeasure} := by
+    ext s
+    change s ∈ lastInSet C t ↔ ENNReal.ofReal (m + ε / 2) < _
+    rw [lintegral_coe_unitInterval]
+    have hopt' := hopt s
+    rw [upperExp_latentModel hm hε hmε, lintegral_coe_unitInterval] at hopt'
+    have hmean : 0 ≤ ∫ y, (y : ℝ) ∂(κ s).toMeasure :=
+      integral_nonneg fun y ↦ unitInterval.nonneg y
+    refine ⟨fun hs ↦ ?_, fun hs ↦ by_contra fun hs' ↦ ?_⟩
+    · rw [indicator_of_mem hs, ← ENNReal.ofReal_add hm hε.le, ← ENNReal.ofReal_add hmean hδ.le,
+        ENNReal.ofReal_le_ofReal_iff (by linarith)] at hopt'
+      exact (ENNReal.ofReal_lt_ofReal_iff_of_nonneg (by linarith)).2 (by linarith)
+    · have hκs : ∫ y, (y : ℝ) ∂(κ s).toMeasure = m := (hκ s).resolve_right fun h ↦ hs' h.1
+      rw [hκs, ENNReal.ofReal_lt_ofReal_iff_of_nonneg (by linarith)] at hs
+      linarith
+  rw [hset]
+  exact measurableSet_lt measurable_const
+    ((Measure.measurable_lintegral (by fun_prop)).comp (measurable_subtypeVal.comp hmeas))
+
 /-- **A genuinely analytic extension of bounded conditional means** [KF26, Example 6.5]. -/
 theorem example_6_5 {Z : Type*} [TopologicalSpace Z] [PolishSpace Z] [MeasurableSpace Z]
     [BorelSpace Z] {R : Set (unitInterval × Z)} (hR : MeasurableSet R)
@@ -72,6 +240,21 @@ theorem example_6_5 {Z : Type*} [TopologicalSpace Z] [PolishSpace Z] [Measurable
         MeasurableSet {p : (Fin t → unitInterval) × (Fin d → ℝ) | p.2 ∈ S p.1} ∧
         ∀ s Q, Q ∈ latentModel m ε (Prod.fst '' R) t s ↔
           Integrable (fun y ↦ Φ (s, y)) Q.toMeasure ∧ ∫ y, Φ (s, y) ∂Q.toMeasure ∈ S s := by
-  sorry
+  have hmε : m + ε ∈ Icc (0 : ℝ) 1 :=
+    ⟨by linarith [hm.1], by linarith [hεm.trans_le (min_le_right _ _)]⟩
+  have hCa : AnalyticSet (Prod.fst '' R) := hR.analyticSet.image_of_continuous continuous_fst
+  refine ⟨isAnalyticLocalModel_latentModel (Ioo_subset_Icc_self hm) hCa,
+    isCompact_latentModel m ε _,
+    fun t ht ↦ not_measurableSet_localGraph_latentModel hε hmε hC ht,
+    fun t s h ↦ not_isLocallyDominated_boundedMeanLaws hm
+      (h.mono (boundedMeanLaws_subset_latentModel m ε _ t s)),
+    upperExp_latentModel hm.1.le hε hmε _,
+    fun t ht δ hδ hδε κ hκ hopt ↦
+      not_measurable_of_near_optimal hm.1.le hδ hδε hmε hC ht hκ hopt, ?_⟩
+  rintro t ht ⟨d, Φ, S, hΦ, hS, hK⟩
+  refine not_measurableSet_localGraph_latentModel hε hmε hC ht ?_
+  have hgraph := measurableSet_graph_featureModel hΦ hS
+  convert hgraph using 1
+  exact ext fun p ↦ hK p.1 p.2
 
 end Khurana2026Test

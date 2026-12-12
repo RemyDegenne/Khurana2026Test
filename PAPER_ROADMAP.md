@@ -31,7 +31,7 @@ Paper: RemyDegenne/Khurana2026Test · LMLExplore 6e7d983ce1dc · LMLRoadmaps a61
 | R23 | Area C: the finite-horizon and infinite-horizon robust Snell envelopes | paper | | todo | `KF2026/Proposition3_3.lean`, `KF2026/Theorem3_4.lean` |
 | R24 | Area D: Borel hulls with the same robust stopped-value cost, and the reflection of processes | paper | | todo | `KF2026/Proposition4_1.lean`, `KF2026/Proposition4_2.lean` |
 | R25 | Area E: test supermartingales are complete for locally defined sequential hypotheses | paper | | todo | `KF2026/Proposition4_3.lean`, `KF2026/Theorem5_1.lean` |
-| R26 | Area F1: the bounded conditional mean model and its analytic extension | paper | | todo | `KF2026/RunningExampleConcavification.lean`, `KF2026/RunningExampleNonBorel.lean`, `KF2026/Example6_1.lean`, `KF2026/Example6_5.lean` |
+| R26 | Area F1: the bounded conditional mean model and its analytic extension | paper | | proved | `KF2026/BoundedMean.lean`, `KF2026/PropositionE_1.lean`, `KF2026/PropositionE_3.lean`, `KF2026/RunningExampleConcavification.lean`, `KF2026/RunningExampleNonBorel.lean`, `KF2026/Example6_1.lean`, `KF2026/Example6_5.lean` |
 | R27 | Area F2: stochastic dominance, sub-Gaussianity, Wasserstein balls, and the finite-feature obstruction | paper | | todo | `KF2026/Example6_2.lean`, `KF2026/Example6_3.lean`, `KF2026/Example6_4.lean` |
 
 ## Notes
@@ -123,8 +123,8 @@ Paper: RemyDegenne/Khurana2026Test · LMLExplore 6e7d983ce1dc · LMLRoadmaps a61
   `0`, while those of R20 are indexed by `Fin t` and start from the empty history.
 - R14: [KF26, Proposition E.1] (`lem:nondomination`) takes a few lines from it: if a σ-finite `ν`
   dominates uncountably many laws `Q i`, each with `Q i (A i) ≠ 0` for pairwise disjoint measurable
-  `A i`, then `ν (A i) > 0` for uncountably many `i`. Stated for `IsLocallyDominated` (R20), it goes in
-  `KF2026/`. R26 and R27 both use it.
+  `A i`, then `ν (A i) > 0` for uncountably many `i`. Stated for `IsLocallyDominated` (R20), it is
+  `not_isLocallyDominated_of_uncountable` in `KF2026/PropositionE_1.lean`. R26 uses it, and R27 will.
 - R15: a finite-feature null (`IsFiniteFeatureNull`, R20) is `ProbabilityTheory.meanNull Φ S` as a set
   of measures, by `ProbabilityTheory.mem_meanNull_iff`.
 - R16: Proposition 1 of [Cle26b], which R27 uses for the finite-feature obstruction. The outline plans
@@ -141,6 +141,9 @@ Paper: RemyDegenne/Khurana2026Test · LMLExplore 6e7d983ce1dc · LMLRoadmaps a61
 - R21–R27 follow the areas of `notes/blueprint-outline.md`, so that rounds run in parallel can claim
   them. With the library items: A has R21 and R9; B has R22, R8, R10 and R11; C has R23; D has R24 and
   R12; E has R25; F1 has R26; F2 has R27 and R16. R12 depends on no other area.
+- R26, R27: `KF2026/BoundedMean.lean` has the two-point laws (`twoPointLaw`, with their integrals) and
+  the nondomination of the laws with mean `m`; a set of laws that contains a set that is not locally
+  dominated is not either, by `IsLocallyDominated.mono` (`KF2026/PropositionE_1.lean`).
 - R20, R25: for an analytic local model, the hypothesis `localNull K` should be LMLExplore's
   `ProbabilityTheory.sequentialNull`, for the one-step nulls `K t (history t ω)` that depend on the
   past, the coordinates and `Filtration.piLT`: a Borel modification of a selection is a kernel with
