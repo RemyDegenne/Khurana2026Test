@@ -17,7 +17,7 @@ Paper: RemyDegenne/Khurana2026Test · LMLExplore 6e7d983ce1dc · LMLRoadmaps a61
 | R9 | Universally measurable sets and functions, and their Borel modifications | staged | S2 | todo | `ForLMLExplore/MeasureTheory/Measure/UniversallyMeasurable.lean` |
 | R10 | Integration against a law preserves upper semianalytic functions | staged | S3 | todo | `ForLMLExplore/MeasureTheory/Constructions/Polish/SemianalyticIntegral.lean` |
 | R11 | Universally measurable near-maximizers of an upper semianalytic function over the sections of an analytic set | staged | S4 | todo | `ForLMLExplore/MeasureTheory/Constructions/Polish/SemianalyticSelection.lean` |
-| R12 | The first reflection theorem for coanalytic sets, and its dual form for analytic sets | staged | S5 | todo | `ForLMLExplore/MeasureTheory/Constructions/Polish/Reflection.lean` |
+| R12 | The first reflection theorem for coanalytic sets, and its dual form for analytic sets | staged | S5 | proved | `ForLMLExplore/SetTheory/Descriptive/Tree.lean`, `ForLMLExplore/MeasureTheory/Constructions/Polish/TreeRank.lean`, `ForLMLExplore/MeasureTheory/Constructions/Polish/Reflection.lean` |
 | R13 | The Ionescu–Tulcea theorem | exists | `ProbabilityTheory.Kernel.traj` | – | |
 | R14 | Countably many pairwise disjoint sets of positive measure, for the nondomination criterion | exists | `MeasureTheory.Measure.countable_meas_pos_of_disjoint_iUnion` | – | |
 | R15 | The null of a mean in a convex set: effective domain, support function, bets, affine e-variables | exists | `ProbabilityTheory.meanNull` | – | |
@@ -101,24 +101,16 @@ Paper: RemyDegenne/Khurana2026Test · LMLExplore 6e7d983ce1dc · LMLRoadmaps a61
   - The item also has that upper semianalytic functions are universally measurable ([KF26, Lemma C.1],
     `lem:usa-universally-measurable`), from R3, since the intervals `(c, ∞]` generate the Borel
     σ-algebra.
-- R12: [Kec95, Theorem 35.10], and the dual form of Theorem D.1 of [KF26]. `notes/blueprint-outline.md`
-  calls it the main risk, for lack of coanalytic machinery. Tau Ceti has a large part of it, in
-  `TauCeti/SetTheory/Descriptive/Tree.lean`: the ranks of well-founded trees, and the boundedness
-  theorem for an analytic family of them (`MeasureTheory.AnalyticSet.exists_treeRank_lt_omega_one`
-  and its form `…_of_isClosed`).
-  - A proof of the dual form from it, not checked in Lean. A nonempty analytic `D` is the range of a
-    continuous map `g` on `ℕ → ℕ`. Let `T x` be the tree of the `u` such that `x` is in the closure of
-    the image by `g` of the cylinder of `u`: `x ∈ D` exactly when `T x` is not well-founded. The sets
-    `B ξ = {x | T x is not well-founded, or has rank at least ξ}`, for countable `ξ`, are Borel and
-    contain `D`. Suppose that `D` has the property `Φ` and that no `B ξ` has it. For a tree `S` on `ℕ`,
-    let `A S` be the set of the `x` such that `S` maps to `T x` by a length-preserving monotone map, an
-    analytic condition on `(S, x)`. It is `D` when `S` is not well-founded, and `B ξ` when `S` is
-    well-founded of rank `ξ`. So `S` is well-founded exactly when `A S` fails `Φ`, an analytic
-    condition, and the boundedness theorem contradicts the existence of well-founded trees of every
-    countable rank.
-  - Missing at the pin: the comparison of ranks by monotone maps (only
-    `Descriptive.Tree.IsWellFounded.rank_mono`, for the inclusion, is there), the Borel measurability
-    of `B ξ`, and well-founded trees on `ℕ` of every countable rank.
+- R12: [Kec95, Theorem 35.10], and the dual form of Theorem D.1 of [KF26], which R24 uses as
+  `MeasureTheory.exists_measurableSet_superset_of_coanalyticOnAnalytic`. Its hypothesis,
+  `MeasureTheory.CoanalyticOnAnalytic`, tests only the families indexed by `ℕ → ℕ`, and
+  `CoanalyticOnAnalytic.analyticSet_not` extends it to every Polish space.
+  - The proof does not use ranks of coanalytic sets as such. It compares trees by length-preserving
+    monotone maps (`Descriptive.Tree.HasMonotoneMap`), and uses Tau Ceti's boundedness theorem
+    (`MeasureTheory.AnalyticSet.exists_treeRank_lt_omega_one_of_isClosed`) once, for the codes of the
+    well-founded trees.
+  - `Tree.lean` extends Tau Ceti's `TauCeti/SetTheory/Descriptive/Tree.lean`. A port can be split in
+    two: `Tree.lean` with `TreeRank.lean`, then `Reflection.lean`.
 - R13: the histories of `Kernel.traj` are indexed by `Finset.Iic n`, and its kernels start after time
   `0`, while those of R20 are indexed by `Fin t` and start from the empty history.
 - R14: [KF26, Proposition E.1] (`lem:nondomination`) takes a few lines from it: if a σ-finite `ν`

@@ -1,7 +1,10 @@
 module  -- shake: keep-all --deprecated_module: ignore
 
+public import Khurana2026Test.ForLMLExplore.MeasureTheory.Constructions.Polish.Reflection
 public import Khurana2026Test.ForLMLExplore.MeasureTheory.Constructions.Polish.SemiAnalytic
+public import Khurana2026Test.ForLMLExplore.MeasureTheory.Constructions.Polish.TreeRank
 public import Khurana2026Test.ForLMLExplore.MeasureTheory.Measure.UniversallyMeasurable
+public import Khurana2026Test.ForLMLExplore.SetTheory.Descriptive.Tree
 public import Khurana2026Test.KF2026.BoundedMean
 public import Khurana2026Test.KF2026.Defs
 public import Khurana2026Test.KF2026.Example6_1

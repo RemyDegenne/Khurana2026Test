@@ -30,13 +30,123 @@ Analytic sets are null measurable for every finite measure.
 Null measurable maps into countably generated spaces are almost everywhere measurable.
 \end{proof}
 
+\begin{definition}
+\label{def:monotone-map}
+\lean{Descriptive.Tree.HasMonotoneMap}
+\leanok
+(Area D.) A tree $S$ on $A$ \emph{maps} to a tree $T$ on $B$ if there is a map from the nodes of $S$ to the nodes of $T$ that preserves the lengths and the prefix order.
+\end{definition}
+
+\begin{lemma}
+\label{lem:map-iff-rank}
+\lean{Descriptive.Tree.hasMonotoneMap_iff}
+\leanok
+\uses{def:monotone-map}
+(Area D.) $S$ maps to $T$ if and only if $T$ is ill-founded, or $S$ is well-founded and the rank of $S$ is at most the rank of $T$ \cite[\S 2.E]{Kec95}.
+\end{lemma}
+
+\begin{proof}
+\leanok
+A branch of $T$ gives a map from every tree. When $T$ is well-founded, a map from $S$ to $T$ sends an infinite branch to an infinite branch. For two well-founded trees, by induction on the rank of $S$: a nonempty $S$ maps to $T$ if and only if $T$ is nonempty and, for each child $[a]$ of the root of $S$, the tree above $[a]$ maps to the tree above some $[b]$ in $T$. The rank of a nonempty tree is a successor, so that it is at most a supremum if and only if it is at most one of the terms.
+\end{proof}
+
+\begin{lemma}
+\label{lem:trees-every-rank}
+\lean{Descriptive.Tree.exists_rank_eq_succ}
+\leanok
+(Area D.) On an infinite alphabet, each successor of a countable ordinal is the rank of a well-founded tree.
+\end{lemma}
+
+\begin{proof}
+\leanok
+By induction on the ordinal $\xi$: join, under a common root, trees of rank $\eta + 1$ for the countably many $\eta < \xi$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:codes-not-analytic}
+\lean{Descriptive.Tree.not_analyticSet_isWellFounded_ofCode}
+\leanok
+(Area D.) The codes of the well-founded trees on an infinite countable alphabet do not form an analytic set.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:trees-every-rank}
+The ranks of an analytic family of well-founded trees are bounded by a countable ordinal (boundedness theorem, in Tau Ceti), which contradicts Lemma~\ref{lem:trees-every-rank}.
+\end{proof}
+
+\begin{lemma}
+\label{lem:analytic-tree}
+\lean{MeasureTheory.AnalyticSet.exists_tree}
+\leanok
+(Area D.) For an analytic subset $D$ of a Hausdorff space $X$ there are trees $F(x)$ on $\N$, $x \in X$, such that $\{x : u \in F(x)\}$ is closed for every sequence $u$, and $x \in D$ if and only if $F(x)$ is ill-founded.
+\end{lemma}
+
+\begin{proof}
+\leanok
+Let $D$ be the range of a continuous map $g$ on $\N^{\N}$. The nodes of $F(x)$ are the $u$ such that $x$ is in the closure of the image by $g$ of the sequences that start with $u$.
+\end{proof}
+
+\begin{lemma}
+\label{lem:borel-above-rank}
+\lean{Descriptive.Tree.measurableSet_hasMonotoneMap, Descriptive.Tree.measurableSet_isWellFounded_and_rank_le}
+\leanok
+\uses{def:monotone-map}
+(Area D.) Let $S$ be a well-founded tree and $F$ a family of trees, on countable alphabets, such that $\{x : u \in F(x)\}$ is measurable for every $u$. Then $\{x : S \text{ maps to } F(x)\}$ is measurable. So is the set of the $x$ such that $F(x)$ is well-founded of rank at most a given countable ordinal.
+\end{lemma}
+
+\begin{proof}
+\leanok
+\uses{lem:map-iff-rank, lem:trees-every-rank}
+By induction on the rank of $S$, with the recursion in the proof of Lemma~\ref{lem:map-iff-rank}: the set is obtained by countable unions and intersections. For the second set, take $S$ of rank $\xi + 1$ and the complement.
+\end{proof}
+
+\begin{lemma}
+\label{lem:map-analytic}
+\lean{Descriptive.Tree.analyticSet_hasMonotoneMap}
+\leanok
+\uses{def:monotone-map}
+(Area D.) For two families of trees $S$ and $F$ on countable alphabets, indexed by Polish spaces, with Borel sets $\{z : u \in S(z)\}$ and $\{x : u \in F(x)\}$, the set of the $(z, x)$ such that $S(z)$ maps to $F(x)$ is analytic.
+\end{lemma}
+
+\begin{proof}
+\leanok
+A map is given by one label for each node. The set is the projection of a Borel set of triples $(z, x, \varphi)$, with $\varphi$ a labelling.
+\end{proof}
+
+\begin{definition}
+\label{def:coanalytic-on-analytic}
+\lean{MeasureTheory.CoanalyticOnAnalytic, MeasureTheory.CoanalyticOnCoanalytic}
+\leanok
+(Area D.) A property $\Phi$ of the subsets of a Polish space $X$ is $\Pi^1_1$ on $\Sigma^1_1$ if, for every Polish $Z$ and every analytic $A \subseteq Z \times X$, the set $\{z : \Phi(A_z)\}$ is coanalytic. It is $\Pi^1_1$ on $\Pi^1_1$ if this holds for every coanalytic $A$. It is enough to take $Z = \N^{\N}$.
+\end{definition}
+
 \begin{theorem}
 \label{thm:dual-reflection}
-(Area D.) If a property $\Phi$ of the subsets of a Polish space is $\Pi^1_1$ on $\Sigma^1_1$ and an analytic set $D$ has it, a Borel set $B \supseteq D$ has it \cite[Theorem D.1]{KF26}, \cite[Theorem 35.10]{Kec95}.
+\lean{MeasureTheory.exists_measurableSet_superset_of_coanalyticOnAnalytic}
+\leanok
+\uses{def:coanalytic-on-analytic}
+(Area D.) If a property $\Phi$ of the subsets of a Polish space is $\Pi^1_1$ on $\Sigma^1_1$ and an analytic set $D$ has it, a Borel set $B \supseteq D$ has it \cite[Theorem D.1]{KF26}.
 \end{theorem}
 
 \begin{proof}
-The first reflection theorem, through $\Pi^1_1$-ranks and boundedness \cite[\S 35.B]{Kec95}.
+\leanok
+\uses{lem:map-iff-rank, lem:codes-not-analytic, lem:analytic-tree, lem:borel-above-rank, lem:map-analytic}
+Let $F$ be the trees of Lemma~\ref{lem:analytic-tree} for $D$, and $A_S = \{x : S \text{ maps to } F(x)\}$ for a tree $S$ on $\N$. By Lemma~\ref{lem:map-iff-rank}, $A_S = D$ when $S$ is ill-founded, and $A_S \supseteq D$ when $S$ is well-founded. In the second case $A_S$ is Borel by Lemma~\ref{lem:borel-above-rank}. Suppose that no Borel set that contains $D$ has the property. Then $S$ is well-founded if and only if $A_S$ does not have the property. By Lemma~\ref{lem:map-analytic} and the hypothesis on $\Phi$, this is an analytic condition on the code of $S$, which contradicts Lemma~\ref{lem:codes-not-analytic}.
+\end{proof}
+
+\begin{theorem}
+\label{thm:reflection}
+\lean{MeasureTheory.exists_measurableSet_subset_of_coanalyticOnCoanalytic}
+\leanok
+\uses{def:coanalytic-on-analytic}
+(Area D.) If a property $\Phi$ of the subsets of a Polish space is $\Pi^1_1$ on $\Pi^1_1$ and a coanalytic set $C$ has it, a Borel set $B \subseteq C$ has it \cite[Theorem 35.10]{Kec95}.
+\end{theorem}
+
+\begin{proof}
+\leanok
+\uses{thm:dual-reflection}
+Theorem~\ref{thm:dual-reflection} for the property of the complements.
 \end{proof}
 
 \begin{lemma}

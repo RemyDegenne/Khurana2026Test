@@ -114,11 +114,11 @@ Chapters follow the independent areas, not the paper's sections.
 - **C.** Proposition 3.3: bounded case by near-optimal selections and the first contact time, then
   truncation `E ∧ m`. Theorem 3.4: monotone limit of the finite-horizon envelopes, continuity from
   below of `T_t`, Lemma B.4 for the supermartingale property.
-- **D.** Theorem D.1 is the main risk: it needs coanalytic machinery (Kechris 35.10 uses
-  `Π¹₁`-ranks and boundedness). A Choquet-capacity route fails, as `C` is not continuous along
-  decreasing compacts in general. Lemma D.3 by the parameterized finite-horizon recursion; then
-  Proposition 4.1 with `Φ_q(S) := C(S) ≤ q`, and Proposition 4.2 from the strict subgraph
-  `{(s, u) | 0 ≤ u < X s}` (and `R = ∞` when `X₀ = ∞`).
+- **D.** Theorem D.1 is proved (2026-12-12), from Tau Ceti's boundedness theorem for trees and the
+  comparison of trees by length-preserving monotone maps. A Choquet-capacity route fails, as `C` is
+  not continuous along decreasing compacts in general. Lemma D.3 by the parameterized finite-horizon
+  recursion; then Proposition 4.1 with `Φ_q(S) := C(S) ≤ q`, and Proposition 4.2 from the strict
+  subgraph `{(s, u) | 0 ≤ u < X s}` (and `R = ∞` when `X₀ = ∞`).
 - **E.** Proposition 4.3: alternate Theorem 3.4 and Proposition 4.2 from `E⁽⁰⁾ = E`, take
   `G = sup_n E⁽ⁿ⁾`; continuity from below of `T_t`. Theorem 5.1: Proposition 4.3, and for a path
   process the factorization of `Filtration.piLT t`-measurable maps through `history t`.
@@ -133,5 +133,5 @@ Chapters follow the independent areas, not the paper's sections.
 
 ## Dependencies
 
-A, B, D's Theorem D.1, F1 and F2 can start in parallel (F2 uses Proposition E.1 from F1). C needs A
-and B; D's Lemma D.3 and Propositions 4.1–4.2 need A, B and Theorem D.1; E needs C and D.
+A, B, D's Theorem D.1 (proved), F1 and F2 can start in parallel (F2 uses Proposition E.1 from F1).
+C needs A and B; D's Lemma D.3 and Propositions 4.1–4.2 need A, B and Theorem D.1; E needs C and D.
